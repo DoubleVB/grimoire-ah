@@ -125,8 +125,8 @@ function A.dock(panel)
 end
 
 -- Tab-styled purple button
-function A.button(name, icon, label, tip, extra, onClick)
-	local h = A.host()
+function A.button(name, icon, label, tip, extra, onClick, parent)
+	local h = parent or A.host()
 	local b = CreateFrame("Button", name, h, BackdropTemplateMixin and "BackdropTemplate" or nil)
 	b:SetSize(112, 32)
 	if b.SetBackdrop then
@@ -135,6 +135,7 @@ function A.button(name, icon, label, tip, extra, onClick)
 	local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetPoint("TOPLEFT", 3, -3); hl:SetPoint("BOTTOMRIGHT", -3, 3); hl:SetColorTexture(1, 1, 1, 0.12)
 	local fs = b:CreateFontString(nil, "OVERLAY", "GameFontNormal"); fs:SetPoint("CENTER", 0, 0)
 	fs:SetText("|T" .. icon .. ":16:16:0:0|t |cffffffff" .. label .. "|r")
+	b.fs = fs
 	b:SetScript("OnClick", onClick)
 	b:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -180,6 +181,41 @@ function A.place()
 		prev = b
 		end
 	end
+end
+
+-- ——— The same tabs under the profession windows (Recipes, Export), always in this order ———
+local profTabs = {}
+function A.placeProf(f)
+	local list = profTabs[f]
+	if not list then return end
+	-- after the window's own tabs when it has some (modern windows keep them in a TabSystem)
+	local sys = rawget(f, "TabSystem")
+	local prev, th
+	if sys and sys.IsShown and sys:IsShown() then prev = sys else prev, th = A.lastTab(f) end
+	for i = 1, 2 do
+		local b = list[i]
+		if b and b.off and b.off() then b:Hide()
+		elseif b then
+			b:ClearAllPoints()
+			if prev then b:SetPoint("TOPLEFT", prev, "TOPRIGHT", 3, 0)
+			else b:SetPoint("TOPLEFT", f, "BOTTOMLEFT", 12, 2) end
+			b:SetHeight(th and math.min(th, 36) or 32)
+			b:SetWidth(math.max(112, (b.fs:GetStringWidth() or 0) + 24))
+			b:Show()
+			prev = b
+		end
+	end
+end
+-- pos: 1 or 2; off(): true while the tab is turned off. Placed again a little later: other addons add their tabs after the window opens
+function A.profTab(f, pos, b, off)
+	profTabs[f] = profTabs[f] or {}
+	profTabs[f][pos] = b
+	b.off = off
+	A.placeProf(f)
+	f:HookScript("OnShow", function()
+		A.placeProf(f)
+		C_Timer.After(0.6, function() pcall(A.placeProf, f) end)
+	end)
 end
 
 local ev = CreateFrame("Frame")

@@ -305,22 +305,14 @@ end
 local function addProfButton()
 	for _, name in ipairs({ "ProfessionsFrame", "TradeSkillFrame", "CraftFrame" }) do
 		local f = _G[name]
-		if f and not profBtn[f] then
-			local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-			b:SetSize(170, 22); b:SetPoint("TOPRIGHT", f, "BOTTOMRIGHT", -4, -2)
-			b:SetText("|cffb48cffProfitmancer|r · " .. T.btn)
-			b:SetScript("OnClick", function() scanNow(); export(true) end)
-			b:SetScript("OnEnter", function(self)
-				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-				GameTooltip:AddLine("Profitmancer", 0.71, 0.55, 1)
-				GameTooltip:AddLine(T.btnTip, 1, 1, 1, true)
-				GameTooltip:Show()
-			end)
-			b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+		local A = ProfitmancerAH
+		if f and A and not profBtn[f] then
+			local b = A.button(nil, "Interface\\Icons\\INV_Misc_Note_01", T.btn, T.btnTip, nil, function() scanNow(); export(true) end, f)
 			profBtn[f] = b
+			A.profTab(f, 2, b, function() return ProfitmancerDB.charBtnOff end)
 		end
 	end
-	for _, b in pairs(profBtn) do b:SetShown(not ProfitmancerDB.charBtnOff) end
+	for f in pairs(profBtn) do ProfitmancerAH.placeProf(f) end
 end
 local evb = CreateFrame("Frame")
 for _, e in ipairs({ "TRADE_SKILL_SHOW", "CRAFT_SHOW" }) do pcall(evb.RegisterEvent, evb, e) end

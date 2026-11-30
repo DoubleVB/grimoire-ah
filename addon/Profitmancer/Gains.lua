@@ -10,7 +10,8 @@ local T = FR and {
 	sold = "vendu", tip = "Session HV",
 	testSale = "Vente de test : %s ×5 · ≈ %s", tabName = "Profitmancer",
 	toastTitle = "Vente réalisée", more = "+%d autres", drag = "Glisse-moi où tu veux, puis clic droit",
-	soldNow = "Vendu : %s ×%d · ≈ %s", soldNoPrice = "Vendu : %s (prix de dépôt inconnu)",
+	soldNow = "Vendu : %s ×%d · ≈ %s", soldNoQty = "Vendu : %s",
+	soldUnit = "Vendu : %s · ≈ %s l'unité", each = "%s l'unité",
 } or {
 	title = "Session", sales = "AH sales", spent = "AH purchases and deposits", net = "AH balance", gold = "Character gold",
 	nSales = "%d sale(s)", pending = "%d waiting in the mailbox", last = "Latest sales", none = "no sale yet",
@@ -19,7 +20,8 @@ local T = FR and {
 	sold = "sold", tip = "AH session",
 	testSale = "Test sale: %s ×5 · ≈ %s", tabName = "Profitmancer",
 	toastTitle = "Item sold", more = "+%d more", drag = "Drag me anywhere, then right-click",
-	soldNow = "Sold: %s ×%d · ≈ %s", soldNoPrice = "Sold: %s (listed price unknown)",
+	soldNow = "Sold: %s ×%d · ≈ %s", soldNoQty = "Sold: %s",
+	soldUnit = "Sold: %s · ≈ %s each", each = "%s each",
 }
 local G, SI, CO = "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:1:0|t", "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:1:0|t", "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:1:0|t"
 local function money(c, signed)
@@ -147,30 +149,34 @@ lb:SetScript("OnEvent", function() pcall(learnBags) end)
 local function onTake(i)
 	local c = cur()
 	if not c or not GetInboxInvoiceInfo or not GetInboxHeaderInfo then return end
-	local ok, kind, item, _, bid, buyout, _, _, _, _, count = pcall(GetInboxInvoiceInfo, i)
+	-- after pcall's ok: type, item, buyer, bid, buyout, deposit, cut, delay, hour, minute, count
+	local ok, kind, item, _, bid, _, _, _, _, _, _, count = pcall(GetInboxInvoiceInfo, i)
 	if not ok or kind ~= "seller" then return end
-	local _, _, sender, subject, cash = GetInboxHeaderInfo(i)
+	local _, _, sender, subject, cash, _, daysLeft = GetInboxHeaderInfo(i)
 	if not cash or cash <= 0 then return end
+	local price = bid and bid > 0 and bid or nil -- sale price of the whole lot, as the mail shows it (cash = price + deposit - cut)
 	-- Quantity sold: from the invoice when the game gives it, else "(20)" in the subject, else the price you posted it at
 	count = tonumber(count)
 	if not count or count < 1 then count = tonumber(tostring(subject or ""):match("%((%d+)%)%s*$") or tostring(item or ""):match("%((%d+)%)%s*$")) end
 	if not count or count < 1 then
 		local p = ProfitmancerDB.posted and item and ProfitmancerDB.posted[item:lower()]
 		if p and p.u and p.u > 0 then
-			local gross = (buyout and buyout > 0 and buyout) or (bid and bid > 0 and bid) or cash / 0.95
-			count = math.max(1, math.floor(gross / p.u + 0.5))
+			count = math.max(1, math.floor((price or cash / 0.95) / p.u + 0.5))
 		end
 	end
+	-- the same mail opened twice (auto loot then take money). Its expiry date tells it apart from an identical sale
 	local id = tostring(subject) .. "|" .. cash .. "|" .. tostring(sender)
-	if recent[id] and GetTime() - recent[id] < 15 then return end -- the same mail opened twice (auto loot then take money)
-	recent[id] = GetTime()
+	local expiry = daysLeft and time() + daysLeft * 86400 or 0
+	local r = recent[id]
+	if r and GetTime() - r.t < 15 and math.abs(expiry - r.expiry) < 3 then return end
+	recent[id] = { t = GetTime(), expiry = expiry }
 	c.sold, c.n, c.last = c.sold + cash, c.n + 1, time()
 	if c.pend > 0 then c.pend = c.pend - 1 end
 	table.insert(c.sales, 1, { item or subject or "?", cash, count or 0, time() })
 	while #c.sales > 50 do table.remove(c.sales) end
 	-- Lasting sales log for the auction house panel (Sales.lua)
 	local iid = item and ProfitmancerItemID(item)
-	table.insert(G0.log, 1, { item or subject or "?", cash, count or 0, time(), iid })
+	table.insert(G0.log, 1, { item or subject or "?", cash, count or 0, time(), iid, price })
 	while #G0.log > 3000 do table.remove(G0.log) end
 	if ProfitmancerSales and ProfitmancerSales.refresh then pcall(ProfitmancerSales.refresh) end
 end
@@ -201,7 +207,8 @@ if hooksecurefunc and C_AuctionHouse then
 		hooksecurefunc(C_AuctionHouse, "PostCommodity", function(loc, _, qty, unit) pcall(function() local n = nameOfLocation(loc); posted(n, unit, qty, linkOfLocation(loc)); learnLocation(loc, n) end) end)
 	end
 	if C_AuctionHouse.PostItem then
-		hooksecurefunc(C_AuctionHouse, "PostItem", function(loc, _, qty, bid, buyout) pcall(function() local n = nameOfLocation(loc); posted(n, (buyout or bid or 0) / math.max(1, qty or 1), qty, linkOfLocation(loc)); learnLocation(loc, n) end) end)
+		-- items: the price is per item, each one gets its own auction
+		hooksecurefunc(C_AuctionHouse, "PostItem", function(loc, _, qty, bid, buyout) pcall(function() local n = nameOfLocation(loc); posted(n, buyout or bid or 0, qty, linkOfLocation(loc)); learnLocation(loc, n) end) end)
 	end
 end
 if hooksecurefunc and PostAuction and GetAuctionSellItemInfo then
@@ -304,14 +311,14 @@ local function showToast()
 	toast.t = 0; toast:SetAlpha(0); toast:Show()
 	if not ProfitmancerDB.saleSoundOff and PlaySound and SOUNDKIT and SOUNDKIT.LOOT_WINDOW_COIN_SOUND then pcall(PlaySound, SOUNDKIT.LOOT_WINDOW_COIN_SOUND) end
 end
--- One sale: item as shown in chat, quantity and total price (nil when unknown)
-local function popup(item, name, qty, total)
+-- One sale: item as shown in chat, quantity and total price (nil when unknown), else the unit price
+local function popup(item, name, qty, total, unit)
 	if ProfitmancerDB.saleToastOff then return end
 	local link = item:match("|H(item:[^|]+)|h")
 	queue[#queue + 1] = {
 		icon = ProfitmancerAH.icon(link and tonumber(link:match("item:(%d+)")), name),
 		name = item:gsub("|T.-|t ", "", 1) .. (qty and (" ×" .. qty) or ""), -- the pop-up has its own big icon
-		money = total and coins(total, "0:0:2:0"), link = link,
+		money = total and coins(total, "0:0:2:0") or unit and T.each:format(coins(unit, "0:0:2:0")), link = link,
 	}
 	showToast()
 end
@@ -349,8 +356,113 @@ local function buildPat()
 	return "^" .. f:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%%%s", "(.+)") .. "$"
 end
 
+-- The notice only names the item, and a commodity can sell a few units of a stack: the quantity is read from the sold
+-- rows of your auctions (auction house open). known: sold rows already there or already announced (nil until first read)
+local known, waiting = nil, {}
+local function soldRows()
+	local A, rows, count = C_AuctionHouse, {}, {}
+	if not (A and A.GetNumOwnedAuctions and A.GetOwnedAuctionInfo) then return rows, count end
+	local ok, n = pcall(A.GetNumOwnedAuctions)
+	for i = 1, (ok and n or 0) do
+		local ok2, a = pcall(A.GetOwnedAuctionInfo, i)
+		if ok2 and a and (Enum and Enum.AuctionStatus and a.status == Enum.AuctionStatus.Sold or a.status == 1) then
+			local id = a.itemKey and a.itemKey.itemID
+			local name = (a.itemLink and a.itemLink:match("%[(.-)%]")) or (id and (C_Item and C_Item.GetItemInfo or GetItemInfo)(id))
+			local total = a.buyoutAmount or a.bidAmount -- sold: the amount of the whole sale
+			local sig = tostring(a.auctionID) .. ":" .. tostring(a.quantity) .. ":" .. tostring(total)
+			count[sig] = (count[sig] or 0) + 1
+			rows[#rows + 1] = { sig = sig, nth = count[sig], id = id, name = name, q = a.quantity or 1, total = total, left = a.timeLeftSeconds or 0 }
+		end
+	end
+	return rows, count
+end
+-- Pop-up thresholds (options): shown when the sale reaches one of those set, or when that value is unknown
+local function bigEnough(qty, total)
+	local minQ, minM = ProfitmancerDB.saleMinQty, ProfitmancerDB.saleMinMoney
+	if not (minQ or minM) then return true end
+	return (minQ and (not qty or qty >= minQ) or minM and (not total or total >= minM)) and true or false
+end
+local function announce(w, qty, total)
+	local p = ProfitmancerDB and ProfitmancerDB.posted and ProfitmancerDB.posted[w.name:lower()]
+	local unit = not (qty and total) and p and p.u and p.u > 0 and p.u or nil -- quantity unknown: your posted unit price
+	withItem(w.name, w.link, w.id, function(item)
+		if qty and total then notify(T.soldNow:format(item, qty, coins(total)))
+		elseif unit then notify(T.soldUnit:format(item, coins(unit)))
+		else notify(T.soldNoQty:format(item)) end
+		if bigEnough(qty, total) then popup(item, w.name, qty, total, unit) end
+	end)
+end
+-- Quantity unknown, unless the item can only sell as a whole auction
+local function announceBlind(w)
+	local p = ProfitmancerDB and ProfitmancerDB.posted and ProfitmancerDB.posted[w.name:lower()]
+	local A, single = C_AuctionHouse, false
+	if not (A and A.GetOwnedAuctionInfo) then -- older auction house: a stack sells whole
+		single = true
+	elseif w.id and A.GetItemCommodityStatus and Enum and Enum.ItemCommodityStatus then
+		local ok, st = pcall(A.GetItemCommodityStatus, w.id)
+		single = ok and st == Enum.ItemCommodityStatus.Item
+	end
+	if not (single and p and p.u and p.u > 0) then return announce(w) end
+	-- the modern auction house sells such items one per auction, at the posted unit price
+	local q = not (A and A.GetOwnedAuctionInfo) and p.q or 1
+	announce(w, q, p.u * q)
+end
+-- Give each waiting notice its new sold row. Notices come in sale order: with n of them waiting for an item, they share
+-- its n most recent new rows (most time left), oldest first
+local function matchSales()
+	local A = C_AuctionHouse
+	if A and A.HasFullOwnedAuctionResults and not A.HasFullOwnedAuctionResults() then return end -- partial list: wait
+	local rows, count = soldRows()
+	if not known then known = count; return end
+	for sig, n in pairs(known) do known[sig] = count[sig] and math.min(n, count[sig]) or nil end
+	local i = 1
+	while waiting[i] do
+		local w, best = waiting[i], nil
+		if w.late and GetTime() - w.late > 60 then table.remove(waiting, i) else
+		local new, n = {}, 0
+		for _, r in ipairs(rows) do
+			if not r.used and r.total and r.nth > (known[r.sig] or 0) and ((w.id and r.id == w.id) or (r.name and r.name:lower() == w.name:lower())) then
+				new[#new + 1] = r
+			end
+		end
+		for j = i, #waiting do if waiting[j].name:lower() == w.name:lower() then n = n + 1 end end
+		table.sort(new, function(a, b) return a.left > b.left end)
+		best = new[math.min(n, #new)]
+		if best then
+			best.used = true
+			known[best.sig] = (known[best.sig] or 0) + 1
+			table.remove(waiting, i)
+			if not w.late then pcall(announce, w, best.q, best.total) end
+		else
+			i = i + 1
+		end
+		end
+	end
+end
+local function queryOwned()
+	local A = C_AuctionHouse
+	if A and A.QueryOwnedAuctions then pcall(A.QueryOwnedAuctions, {}) end
+end
+local function sale(raw)
+	local nm = raw:match("%[(.-)%]") or raw
+	local link = raw:find("|Hitem:", 1, true) and raw or nil
+	local w = { name = nm, link = link, id = (link and tonumber(link:match("item:(%d+)"))) or ProfitmancerItemID(nm) }
+	if not (ahOpen and known) then
+		if ahOpen then queryOwned() end -- first read still missing: ask again for the next sale
+		return announceBlind(w)
+	end
+	waiting[#waiting + 1] = w
+	queryOwned()
+	C_Timer.After(5, function()
+		-- announced without its row: it stays a while to take that row when it comes, so the next sale doesn't get it
+		for _, x in ipairs(waiting) do
+			if x == w then w.late = GetTime(); pcall(announceBlind, w); return end
+		end
+	end)
+end
+
 -- "A buyer has been found for your auction of X": count the sale and tell the player what sold
-local lastSold
+local eventSeen, chatSeen = {}, {}
 local function onSystem(msg, via)
 	if not (G0 and G0.cur and soldPat and type(msg) == "string") then return end
 	-- the game can hand addons a protected ("secret") chat text that can't be read: skip it, the sale still counts when its mail arrives
@@ -359,28 +471,19 @@ local function onSystem(msg, via)
 	local plain = msg:gsub("^|c%x%x%x%x%x%x%x%x", ""):gsub("|r$", "")
 	local ok, hit = pcall(string.match, plain, soldPat)
 	if not (ok and hit) then return end
-	-- the same notice can reach us twice (system event and chat window): count it once
-	local now = GetTime()
-	if lastSold and lastSold.text == plain and now - lastSold.t < 3 then return end
-	lastSold = { text = plain, t = now }
-	G0.cur.pend = (G0.cur.pend or 0) + 1
-	G0.cur.last = time()
-	-- Tell the player right away what sold, using the price and quantity recorded when it was posted
-	pcall(function()
-		local raw = tostring(hit)
-		local nm = raw:match("%[(.-)%]") or raw
-		local link = raw:find("|Hitem:", 1, true) and raw or nil
-		local p = ProfitmancerDB and ProfitmancerDB.posted and ProfitmancerDB.posted[nm:lower()]
-		withItem(nm, link, nil, function(item)
-			if p and p.u and p.u > 0 then
-				local q = p.q or 1
-				notify(T.soldNow:format(item, q, coins(p.u * q)))
-				popup(item, nm, q, p.u * q)
-			else
-				notify(T.soldNoPrice:format(item))
-				popup(item, nm)
-			end
-		end)
+	local function count()
+		G0.cur.pend = (G0.cur.pend or 0) + 1
+		G0.cur.last = time()
+		pcall(sale, tostring(hit))
+	end
+	-- the same notice can reach us twice (system event and chat windows). Each system event is one sale (two buyers can
+	-- come within seconds); the chat copy only counts when no event brought that text
+	if via ~= "chat" then eventSeen[plain] = GetTime(); return count() end
+	if chatSeen[plain] then return end
+	chatSeen[plain] = true
+	C_Timer.After(0.5, function()
+		chatSeen[plain] = nil
+		if not (eventSeen[plain] and GetTime() - eventSeen[plain] < 1.5) then count() end
 	end)
 end
 -- /pfm gains saletest: runs a fake sale message through the real path
@@ -393,15 +496,18 @@ if hooksecurefunc then
 	for i = 1, (NUM_CHAT_WINDOWS or 10) do
 		local cf = _G["ChatFrame" .. i]
 		if cf and cf.AddMessage then
-			hooksecurefunc(cf, "AddMessage", function(_, text)
+			hooksecurefunc(cf, "AddMessage", function(_, text, ...)
 				if type(text) ~= "string" or (issecretvalue and issecretvalue(text)) then return end
+				-- chat history addons replay old notices after a /reload with only a colour (r, g, b): not a new sale. The
+				-- game also passes the message type with its own lines
+				if select("#", ...) < 4 then return end
 				if ERR_AUCTION_SOLD_S and text:find("buyer has been found", 1, true) then pcall(onSystem, text, "chat") end
 			end)
 		end
 	end
 end
 local ev = CreateFrame("Frame")
-for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "PLAYER_MONEY", "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED", "CHAT_MSG_SYSTEM" }) do
+for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "PLAYER_MONEY", "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED", "CHAT_MSG_SYSTEM", "OWNED_AUCTIONS_UPDATED" }) do
 	pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", function(_, e, msg)
@@ -427,8 +533,15 @@ ev:SetScript("OnEvent", function(_, e, msg)
 	elseif not G0 then return
 	elseif e == "PLAYER_LOGOUT" then
 		G0.cur.last = time(); G0.cur.m1 = GetMoney()
-	elseif e == "AUCTION_HOUSE_SHOW" then ahOpen = true
-	elseif e == "AUCTION_HOUSE_CLOSED" then ahOpen = false
+	elseif e == "AUCTION_HOUSE_SHOW" then ahOpen, known = true, nil; queryOwned()
+	elseif e == "AUCTION_HOUSE_CLOSED" then
+		ahOpen, known = false, nil
+		while waiting[1] do
+			local w = table.remove(waiting, 1)
+			if not w.late then pcall(announceBlind, w) end
+		end
+	elseif e == "OWNED_AUCTIONS_UPDATED" then
+		if ahOpen then pcall(matchSales) end
 	elseif e == "PLAYER_MONEY" then
 		local m = GetMoney()
 		if lastMoney and ahOpen and m < lastMoney then

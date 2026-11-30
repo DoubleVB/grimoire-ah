@@ -8,9 +8,9 @@ local T = FR and {
 	title = "Profitmancer · ventes", search = "Rechercher",
 	p1 = "24 h", p7 = "7 j", p30 = "30 j", pAll = "Tout",
 	vHist = "Historique", vItem = "Par objet", vPend = "Vendu · en attente", vLive = "En vente",
-	cItem = "Objet", cQty = "Qté", cUnit = "Prix unitaire", cTotal = "Total", cWhen = "Date", cSales = "Ventes", cAvg = "Prix moyen", cLast = "Dernière",
+	cItem = "Objet", cQty = "Qté", cUnit = "Prix unitaire", cTotal = "Reçu", cWhen = "Date", cSales = "Ventes", cAvg = "Prix moyen", cLast = "Dernière",
 	cIncoming = "À recevoir", cMail = "Courrier", cBuyout = "Prix unitaire", cMarket = "Marché", cLeft = "Temps",
-	sTotal = "Total vendu", sCount = "%d vente(s) · moyenne %s", sBest = "Meilleur : %s", sPend = "En attente : %s (%d)", sLive = "En vente : %s (%d)",
+	sTotal = "Total reçu", sCount = "%d vente(s) · moyenne %s", sBest = "Meilleur : %s", sPend = "En attente : %s (%d)", sLive = "En vente : %s (%d)",
 	emptyHist = "Aucune vente sur cette période. Les ventes sont enregistrées quand tu récupères l'or des courriers « Vente réussie ».",
 	emptyPend = "Aucune vente en attente de courrier.", emptyLive = "Aucun objet en vente.", needAH = "Ouvre l'hôtel des ventes pour voir cette liste.",
 	each = "l'unité", rows = "%d–%d sur %d", unknown = "quantité inconnue", under = "plus cher que le marché : risque de ne pas se vendre", ok = "au prix du marché ou moins",
@@ -20,9 +20,9 @@ local T = FR and {
 	title = "Profitmancer · sales", search = "Search",
 	p1 = "24 h", p7 = "7 d", p30 = "30 d", pAll = "All",
 	vHist = "History", vItem = "By item", vPend = "Sold · awaiting mail", vLive = "Listed",
-	cItem = "Item", cQty = "Qty", cUnit = "Unit price", cTotal = "Total", cWhen = "Date", cSales = "Sales", cAvg = "Avg price", cLast = "Last",
+	cItem = "Item", cQty = "Qty", cUnit = "Unit price", cTotal = "Received", cWhen = "Date", cSales = "Sales", cAvg = "Avg price", cLast = "Last",
 	cIncoming = "Incoming", cMail = "Mail", cBuyout = "Unit price", cMarket = "Market", cLeft = "Time",
-	sTotal = "Total sold", sCount = "%d sale(s) · average %s", sBest = "Best: %s", sPend = "Awaiting mail: %s (%d)", sLive = "Listed: %s (%d)",
+	sTotal = "Total received", sCount = "%d sale(s) · average %s", sBest = "Best: %s", sPend = "Awaiting mail: %s (%d)", sLive = "Listed: %s (%d)",
 	emptyHist = "No sale in this period. Sales are recorded when you take the gold from \"Auction successful\" mails.",
 	emptyPend = "No sale awaiting mail.", emptyLive = "Nothing listed.", needAH = "Open the auction house to see this list.",
 	each = "each", rows = "%d–%d of %d", unknown = "quantity unknown", under = "above the market price: may not sell", ok = "at or below the market price",
@@ -65,7 +65,8 @@ local function history()
 	for _, s in ipairs(ProfitmancerGains and ProfitmancerGains.log() or {}) do
 		if s[4] >= min and matches(s[1]) then
 			local q = (s[3] or 0) > 0 and s[3] or nil
-			out[#out + 1] = { name = s[1], id = s[5], qty = q, total = s[2], unit = q and s[2] / q or nil, t = s[4], src = s }
+			-- total: money received. unit: sale price each, from the mail (older records only have the money received)
+			out[#out + 1] = { name = s[1], id = s[5], qty = q, total = s[2], unit = q and (s[6] or s[2]) / q or nil, t = s[4], src = s }
 		end
 	end
 	return out
@@ -77,7 +78,7 @@ local function byItem()
 		if not b then b = { name = s.name, id = s.id, n = 0, qty = 0, qtyKnown = 0, total = 0, last = 0 }; by[s.name] = b; out[#out + 1] = b end
 		b.n, b.total, b.last = b.n + 1, b.total + s.total, math.max(b.last, s.t)
 		b.id = b.id or s.id
-		if s.qty then b.qty, b.qtyKnown = b.qty + s.qty, b.qtyKnown + s.total end
+		if s.qty then b.qty, b.qtyKnown = b.qty + s.qty, b.qtyKnown + s.unit * s.qty end
 	end
 	for _, b in ipairs(out) do b.unit = b.qty > 0 and b.qtyKnown / b.qty or nil; if b.qty == 0 then b.qty = nil end end
 	return out
@@ -104,10 +105,12 @@ local function readOwned()
 			local price = a.buyoutAmount or a.bidAmount
 			-- commodities show a unit price, other items the price of the whole auction
 			local unit, total
-			if price then
+			local sold = Enum and Enum.AuctionStatus and a.status == Enum.AuctionStatus.Sold or a.status == 1
+			if price and sold then
+				unit, total = price / q, price -- a sold auction shows its incoming amount: already the whole sale
+			elseif price then
 				if isCommodity(id) or (isCommodity(id) == nil and q > 1) then unit, total = price, price * q else unit, total = price / q, price end
 			end
-			local sold = Enum and Enum.AuctionStatus and a.status == Enum.AuctionStatus.Sold or a.status == 1
 			if id and ProfitmancerLearnItem then ProfitmancerLearnItem(name, id) end
 			owned[#owned + 1] = { name = name, id = id, link = a.itemLink, qty = q, unit = unit, total = total, sold = sold, left = a.timeLeftSeconds, id2 = a.auctionID }
 		end
