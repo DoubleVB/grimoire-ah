@@ -16,7 +16,7 @@ Les références de lignes portent sur `grimoire-alchimiste.html` (page) et `scr
 - [ ] Supprimer `RULESET`/`AH_IDS` et le champ `cloudCfg` — ah.yml l. 27-28, page l. 963, 2634 — XS (§4 P2-4)
 - [ ] Compteur « named » de `names.json` — fetch-ah l. 215 — XS (§4 P2-6)
 - [ ] `.langsw` en `var(--on-accent)`, dédoublonner `.histhead` — l. 295, 82/87 — XS (§3 P1-11, §4 P2-9)
-- [ ] Ajouter `LICENSE` + section contenus tiers — racine — XS (§3 P1-10)
+- [x] Ajouter `LICENSE` + section contenus tiers — racine — XS (§3 P1-10)
 - [ ] `esc()` sur `aria-label`/`title`, date de graphique via `LOC` — l. 1394, 2049-2134 — XS (§4 P2-16)
 - [ ] `role="tooltip"` sur `.wtt` — l. 2827-2833 — XS (§3 P1-11)
 - [ ] Retirer `_cutfix`, afficher la commission dans l'en-tête — l. 1135, 2325 — XS (§3 P1-5)
@@ -40,7 +40,7 @@ Les références de lignes portent sur `grimoire-alchimiste.html` (page) et `scr
 - [ ] P1-7 Timeouts (voir quick wins) — XS
 - [ ] P1-8 Quota localStorage : `save()` renvoie un booléen, purge `hist` > 60 j, index par marché — l. 1080, 1138, 1480 — S (§3 P1-8)
 - [ ] P1-9 Wowhead/Blizzard : valider les conditions, tooltips à la demande — l. 2798, fetch-ah l. 202 — décision puis M (§3 P1-9)
-- [ ] P1-10 LICENSE (voir quick wins) — XS
+- [x] P1-10 LICENSE (voir quick wins) — XS
 - [ ] P1-11 Contraste et tooltips clavier/tactile/graphiques — l. 231, 232, 269, 295, 1407, 2827 — S (§3 P1-11)
 - [ ] P1-12 Faction vendeurs déduite du marché, ajouter Blackwater — l. 2016, 736, 880 — S (§3 P1-12)
 

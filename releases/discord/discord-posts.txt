@@ -6,6 +6,26 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.0 is out
+
+**New**
+- **Recipes window** (`/pfm recipes`, or the Recipes tab under the profession window): recipes of all 9 professions with required skill, reagents and craft profit, plus icons, search and filters (not learned, learnable now, source).
+- **Where to get it:** trainer, vendor, drop or quest, with the recipe price (vendor, trainer, AH or Merchant's Favor). Not every source or position is known yet.
+- **Guidance to NPCs:** compass arrow and world map pin to vendors and trainers (`/pfm stop` to stop), TomTom supported.
+- **Export recipes** is now a tab under the profession window.
+- **New options window** with categories, including a Recipes page (window size, hide other faction vendors, arrow size, lock and arrival distance, map pin, TomTom).
+- **Sale pop-up minimums:** set a minimum quantity or amount.
+
+**Fixes & improvements**
+- **Sale alerts:** quantity and price are read from your sold auctions while the auction house is open.
+- **Sales history:** keeps the real sale price, and shows the money you received.
+
+Data from ForeverDB.net (https://foreverdb.net) · Profitmancer is released under GPL-3.0.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.3.9 is out
 
 **New**

@@ -5,21 +5,18 @@ Make gold with your professions and the auction house on **WoW Forever**.
 - **Addon:** [CurseForge](https://www.curseforge.com/wow/addons/profitmancer)
 - **Website:** [doublevb.github.io/grimoire-ah](https://doublevb.github.io/grimoire-ah/)
 
-## What's new in 1.3.9
+## What's new in 1.4.0
 
-- **On-screen sale notification:** a pop-up like the cooldown one shows what sold and for how much (sound, Move and Test buttons).
-- **Your choice in the options:** sale text in the general chat, in a Profitmancer tab or not in chat, with or without the pop-up.
-- **Clearer sale messages:** item icon and clickable coloured name, coins lined up with the text, shorter wording. They keep their look after a `/reload` with chat history addons.
-- **Sale notifications** now show up reliably. New `/pfm gains saletest` command to test the display.
+- **Recipes window** (`/pfm recipes`, or the Recipes tab under the profession window): recipes of all 9 professions with required skill, reagents, craft profit, where to get them and recipe price, plus icons, search and filters.
+- **Guidance to NPCs:** compass arrow and world map pin to vendors and trainers (`/pfm stop`), TomTom supported.
+- **Export recipes** is now a tab under the profession window.
+- **Options window** redesigned with categories, including a Recipes page.
+- **Sale pop-up minimums:** set a minimum quantity or amount.
+- **Sale alerts and history:** quantity and price are read from your sold auctions while the auction house is open; the history uses the real sale price.
 
-### 1.3.8
+Not every source or position is known: some recipes have none yet.
 
-- **Sale notifications:** a message tells you what sold and for how much (optional dedicated chat tab, Test button in the options).
-- **Export straight to your shopping lists:** the recipe goes into your AH shopping lists with a confirmation pop-up (Shift+click: Auctionator copy window).
-- **Minimap tooltip:** more compact, with the items you have listed at the AH and their total value.
-- Smaller red cooldown counter, round and centered glow on the minimap icon.
-
-Older versions: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
+1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
 
 ## The 3 parts
 
@@ -33,9 +30,10 @@ Older versions: [`releases/discord/discord-posts.txt`](releases/discord/discord-
 
 - **Tooltips:** vendor price, AH price, sales per day, crafting cost, profit.
 - **Profession windows:** profit per recipe, % chance of a skill point, shopping list.
+- **Recipes window:** every listed recipe with skill, reagents, profit, source and price, and an arrow to vendors and trainers.
 - **Cooldowns:** transmutes, Mooncloth, etc., for all your characters.
 - **Auction house tabs:** sales history, Auctionator-compatible shop lists.
-- **Commands:** `/pfm options`, `/pfm gains`. English and French.
+- **Commands:** `/pfm options`, `/pfm recipes`, `/pfm stop`, `/pfm gains`. English and French.
 
 ## Install automatic prices (Windows, optional)
 
@@ -69,6 +67,12 @@ No dependencies. Run `npm run dev`, then open http://localhost:5173.
 4. *Actions → Scan AH → Run workflow*.
 
 GitHub pauses scheduled workflows after 60 days of inactivity: click *Enable workflow*.
+
+## Credits & license
+
+- Data from ForeverDB.net (https://foreverdb.net)
+- Profitmancer is released under the GPL-3.0 license: see [`LICENSE`](LICENSE).
+- Not covered by that license: third-party content such as Wowhead-derived data (website, `data/`) and World of Warcraft names and assets (Blizzard Entertainment).
 
 ## Further reading
 

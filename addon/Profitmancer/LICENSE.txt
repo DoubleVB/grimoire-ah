@@ -1,0 +1,11 @@
+Profitmancer - Copyright (C) 2026 Workby
+
+This addon is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 (GPL-3.0). It is distributed WITHOUT ANY WARRANTY.
+The full text of the license is in ForeverDB-COPYING.txt.
+
+Data from ForeverDB.net (https://foreverdb.net)
+See ForeverDB-LICENSE.txt and ForeverDB-NOTICE.txt for the terms of that data.
+
+World of Warcraft is a trademark of Blizzard Entertainment, Inc.

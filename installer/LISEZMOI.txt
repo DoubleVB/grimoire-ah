@@ -20,6 +20,7 @@ EN JEU
 - Bouton sur la minicarte : clic gauche = charger les derniers prix (recharge l'interface), clic droit = etat, glisser = deplacer.
 - Un rappel s'affiche dans le chat quand les prix charges ont plus d'une heure.
 - /pfm reload : charger les derniers prix.  /pfm : etat des donnees.  /pfm detail : toujours le detail.  /pfm off / on.
+- /pfm recettes : fenetre des recettes (source, prix, fleche vers le PNJ). /pfm stop : arreter le guidage.
 - Sans le programme de mise a jour, l'addon utilise les prix de tes scans Auctionator.
 
 CHANGER D'HOTEL DES VENTES : relance Installer-Profitmancer.bat.
