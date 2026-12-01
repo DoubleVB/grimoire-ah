@@ -21,7 +21,7 @@ Make gold with your professions and the auction house on **WoW Forever**.
 |---|---|
 | In-game addon | Shows prices, crafting cost and profit directly in the game |
 | Website | Companion: prices, estimated sales, recipe profitability |
-| Cloud scan | Reads every auction house every 10 min and publishes the prices |
+| Cloud scan | Reads every auction house several times an hour and publishes the prices |
 
 ## The addon
 
@@ -45,7 +45,7 @@ Prices reload at login, on `/reload` or on a left click on the minimap button.
 
 ## How it works
 
-1. A GitHub Actions workflow (`.github/workflows/ah.yml`, script `scripts/fetch-ah.mjs`) runs every 10 min.
+1. A GitHub Actions workflow (`.github/workflows/ah.yml`, script `scripts/fetch-ah.mjs`) restarts itself at :25 and :45 each hour (a 10 min schedule is the backup).
 2. It reads the Blizzard API for every market (server type × faction).
 3. It publishes the results to the **`data`** branch (rewritten on each scan, no history).
 4. The addon and the website read that branch.

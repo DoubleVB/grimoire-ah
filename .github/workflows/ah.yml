@@ -1,13 +1,13 @@
 name: Scan AH
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 min: GitHub skips many scheduled runs; Blizzard publishes at about :22 each hour and unchanged data is not stored twice
+    - cron: "*/10 * * * *"   # backup only: GitHub skips many scheduled runs; restarts the chain (job "next") if it breaks
   workflow_dispatch:        # "Run workflow" button to test by hand
 permissions:
   contents: write
-concurrency: scan-ah
 jobs:
   scan:
+    concurrency: scan-ah   # one scan at a time
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -45,3 +45,28 @@ jobs:
           git config user.email "profitmancer-bot@users.noreply.github.com"
           git add . && git commit -qm "AH scan $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+
+  # Starts the next run itself, just after Blizzard publishes (about :22 each hour; :45 is a second chance).
+  # To stop the scans: Actions > Scan AH > Disable workflow.
+  next:
+    needs: scan
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    concurrency:           # a single waiting job: the newest replaces the older one, so chains never pile up
+      group: scan-ah-next
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: write
+    steps:
+      - name: Wait for the next :25 or :45, then start a new scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(( $(date -u +%s) % 3600 ))
+          if   [ "$now" -lt 1500 ]; then wait=$(( 1500 - now ))
+          elif [ "$now" -lt 2700 ]; then wait=$(( 2700 - now ))
+          else wait=$(( 3600 + 1500 - now )); fi
+          echo "Next scan in $wait s"
+          sleep "$wait"
+          gh workflow run ah.yml --repo "$GITHUB_REPOSITORY" --ref main
