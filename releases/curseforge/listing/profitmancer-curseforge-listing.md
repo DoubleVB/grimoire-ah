@@ -14,19 +14,19 @@ WoW Forever (Interface 16001)
 
 ## Description
 
-### What's new in 1.4.0
-- **Recipes window** (`/pfm recipes`, or the Recipes tab under the profession window): required skill, reagents, craft profit, where to get each recipe and its price.
-- Compass arrow and world map pin to vendors and trainers (`/pfm stop`), TomTom supported.
-- Export recipes is now a tab under the profession window.
-- Redesigned options window with categories, including a Recipes page.
-- Sale pop-up minimums: set a minimum quantity or amount.
-- Sale alerts read the quantity and price from your sold auctions while the auction house is open. The sales history uses the real sale price and shows the money received.
+### What's new in 1.4.1
+- **AH cut:** craft profits now take off the auction house cut, 5 % by default.
+- **Your rate:** Options > Auction house > "AH cut" (None / 5% / 15%).
+- **Where it applies:** the Craft tooltip line and its %, best use (Shift), the profession window, the recipes window (grey "after 5% AH cut" note) and cooldowns.
+- **Buy and market prices** do not change.
+- **Website:** the cut is now taken off by default (5 %), change it in Settings.
+- **In-game guide** updated (recipes window, sale alerts, options): if you saw the old one, it shows once more, starting at what's new.
 
 **Profitmancer adds three short lines to every item tooltip, so you know at a glance what an item is worth and whether crafting it pays off.**
 
 - **Vendor** – what an NPC sells it for (in green when that is cheaper than the auction house), otherwise what an NPC pays you for it.
 - **AH** – the market price (average of the cheapest 15 % of listings) and, with the optional price updater, how many sell per day.
-- **Craft** – the cost of the reagents (cheapest of vendor or AH for each one) and the profit or loss when you sell the result at the auction house.
+- **Craft** – the cost of the reagents (cheapest of vendor or AH for each one) and the profit or loss when you sell the result at the auction house, after the 5 % AH cut (adjustable in the options).
 
 Hold **Shift** for the details: lowest buyout, quantity listed, 24 h sales, the profession and skill of the recipe, the nearest vendor with coordinates, how many recipes use a reagent and its most profitable use.
 
@@ -42,7 +42,7 @@ Click to get a compass arrow or a world map pin to a vendor or trainer (TomTom s
 - **Hourly cloud prices** (optional): every WoW Forever auction house (Alliance, Horde, Blackwater) is scanned every hour through the Blizzard API. The free price updater on the Profitmancer website keeps the addon's price file up to date, with 24 h sales for every item. Prices load at login or with `/pfm reload`.
 
 ### Minimap button and commands
-- Minimap button: left click loads the latest prices, right click shows the status, drag to move it.
+- Minimap button: left click loads the latest prices, right click opens the options, Shift+click exports your characters for the website, drag to move it.
 - `/pfm recipes` recipes window · `/pfm stop` stop the guidance · `/pfm options` options.
 - `/pfm` status · `/pfm reload` load the latest prices · `/pfm detail` always show the details · `/pfm minimap` hide/show the button · `/pfm nag` reminders on/off · `/pfm off` / `/pfm on`.
 
@@ -55,12 +55,12 @@ Rankings of the most profitable crafts, leveling guides, shopping lists for Auct
 
 ---
 
-**FR** — Profitmancer ajoute trois lignes dans l'infobulle de chaque objet : prix PNJ, prix à l'hôtel des ventes (et ventes par jour) et profit du craft. Maintiens Maj pour le détail. Fonctionne avec Auctionator, ou avec les prix horaires du programme de mise à jour disponible sur le site. La version 1.4.0 ajoute la fenêtre des recettes (`/pfm recettes`) avec une flèche et un pin vers les vendeurs et formateurs quand leur position est connue.
+**FR** — Profitmancer ajoute trois lignes dans l'infobulle de chaque objet : prix PNJ, prix à l'hôtel des ventes (et ventes par jour) et profit du craft. Maintiens Maj pour le détail. Fonctionne avec Auctionator, ou avec les prix horaires du programme de mise à jour disponible sur le site. La fenêtre des recettes (`/pfm recettes`) propose une flèche et un pin vers les vendeurs et formateurs quand leur position est connue. La version 1.4.1 déduit la taxe de l'HV du profit des crafts (5 % par défaut, réglable dans les options).
 
-## Changelog (1.4.0)
-- **Recipes window** (`/pfm recipes`, or the Recipes tab under the profession window): required skill, reagents, craft profit, where to get each recipe and its price.
-- Compass arrow and world map pin to vendors and trainers (`/pfm stop`), TomTom supported.
-- Export recipes is now a tab under the profession window.
-- Redesigned options window with categories, including a Recipes page.
-- Sale pop-up minimums: set a minimum quantity or amount.
-- Sale alerts read the quantity and price from your sold auctions while the auction house is open. The sales history uses the real sale price and shows the money received.
+## Changelog (1.4.1)
+- **AH cut:** craft profits now take off the auction house cut, 5 % by default.
+- **Your rate:** Options > Auction house > "AH cut" (None / 5% / 15%).
+- **Where it applies:** the Craft tooltip line and its %, best use (Shift), the profession window, the recipes window (grey "after 5% AH cut" note) and cooldowns.
+- **Buy and market prices** do not change.
+- **Website:** the cut is now taken off by default (5 %), change it in Settings.
+- **In-game guide** updated (recipes window, sale alerts, options): if you saw the old one, it shows once more, starting at what's new.

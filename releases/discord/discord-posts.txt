@@ -6,6 +6,24 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.1 is out
+
+**New**
+- **AH cut:** craft profits now take off the auction house cut, 5% by default.
+- **Your rate:** Options > Auction house > "AH cut" (None / 5% / 15%).
+- **Where it applies:** the Craft tooltip line and its %, best use (Shift), the profession window, the recipes window and cooldowns.
+- **Recipes window:** a grey "after 5% AH cut" note shows next to the profit.
+- **Buy and market prices** do not change.
+
+**Fixes & improvements**
+- **Website:** the AH cut is now taken off by default (5%), change it in Settings.
+- **In-game guide:** updated for the recipes window, sale alerts and options.
+- **Already saw the guide?** It shows once more, starting at what's new.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.0 is out
 
 **New**

@@ -24,7 +24,7 @@ local T = FR and {
 	loading = "chargement...",
 	quest = "Quête", otherSrc = "Autre provenance", unknownSrc = "Provenance inconnue",
 	noSources = "Données de provenance absentes (Sources.lua) : mets l'addon à jour.",
-	cost = "Coût du craft %s", ah = "HV %s", gain = "Profit %s", noPrice = "Pas de prix pour ce craft.",
+	cost = "Coût du craft %s", ah = "HV %s", gain = "Profit %s", cut = "(taxe HV %s %% déduite)", noPrice = "Pas de prix pour ce craft.",
 	guide = "Guider", map = "Carte", soon = "Bientôt disponible",
 	favShort = "Faveur", priceTip = "Prix de la recette : %s (%s)", priceNone = "Prix de la recette : inconnu",
 	compass = "Boussole", stopNav = "Arrêter", pin = "Pin carte", target = "Vers : %s", noNav = "module de navigation absent",
@@ -55,7 +55,7 @@ local T = FR and {
 	loading = "loading...",
 	quest = "Quest", otherSrc = "Other source", unknownSrc = "Unknown source",
 	noSources = "Source data missing (Sources.lua): update the addon.",
-	cost = "Craft cost %s", ah = "AH %s", gain = "Profit %s", noPrice = "No prices for this craft.",
+	cost = "Craft cost %s", ah = "AH %s", gain = "Profit %s", cut = "(after %s%% AH cut)", noPrice = "No prices for this craft.",
 	guide = "Guide", map = "Map", soon = "Coming soon",
 	favShort = "Favor", priceTip = "Recipe price: %s (%s)", priceNone = "Recipe price: unknown",
 	compass = "Compass", stopNav = "Stop", pin = "Map pin", target = "To: %s", noNav = "navigation module missing",
@@ -1018,7 +1018,10 @@ function drawDetail(keepScroll)
 	local parts = {}
 	if cc then parts[#parts + 1] = T.cost:format(money(cc)) end
 	if ah then parts[#parts + 1] = T.ah:format(money(ah)) end
-	if pr then parts[#parts + 1] = T.gain:format((pr >= 0 and "|cff1eff00" or "|cffff5a4a") .. money(pr, true) .. "|r") end
+	if pr then
+		local cut = A.cut and A.cut() or 0 -- the profit is after the AH cut: say so next to it
+		parts[#parts + 1] = T.gain:format((pr >= 0 and "|cff1eff00" or "|cffff5a4a") .. money(pr, true) .. "|r") .. (cut > 0 and (" |cff9e9e9e" .. T.cut:format(cut) .. "|r") or "")
+	end
 	d.profit:ClearAllPoints(); d.profit:SetPoint("TOPLEFT", 16, y); d.profit:SetWidth(W - 4)
 	d.profit:SetText(#parts > 0 and table.concat(parts, "  ·  ") or ("|cff9e9e9e" .. T.noPrice .. "|r"))
 	y = y - (d.profit:GetStringHeight() or 14) - 10

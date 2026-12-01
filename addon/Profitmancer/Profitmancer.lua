@@ -140,6 +140,10 @@ local function cost(id)
 	return a, "ah"
 end
 
+-- What a sale at the AH brings after the cut, in percent (nil = 5; read live, and 0 is true in Lua)
+local function ahCut() return tonumber(ProfitmancerDB.ahCut) or 5 end
+local function netSale(v) return math.floor(v * (100 - ahCut()) / 100 + 0.5) end
+
 -- Cheapest known way to craft one item (cost per item made), with the recipe used
 local function craftCost(id)
 	local best, bestRec
@@ -220,7 +224,7 @@ local function addInfo(tt, id)
 	-- 3. Craft: cost of one craft, then the profit when it is sold at the AH
 	if isProduct and not ProfitmancerDB.noCraft then
 		if cc and p and p.emv then
-			local pr = p.emv - cc
+			local pr = netSale(p.emv) - cc
 			local pct = cc > 0 and math.floor(pr / cc * 100 + 0.5) or 0
 			local c = pr >= 0 and "|cff1eff00" or "|cffff5a4a"
 			sideLine(tt, L.craftL, money(cc) .. "  " .. c .. money(pr, true) .. " (" .. (pct >= 0 and "+" or "") .. pct .. "%)|r", WHITE)
@@ -252,7 +256,7 @@ local function addInfo(tt, id)
 		for _, r in ipairs(list) do
 			local c = craftCost(r[1]); local q = price(r[1])
 			if c and q and q.emv then
-				local pr = q.emv - c
+				local pr = netSale(q.emv) - c
 				if not bestPr or pr > bestPr then bestPr, bestName = pr, r[1] end
 			end
 		end
@@ -465,14 +469,15 @@ end)
 
 -- Small API for the other Profitmancer files (recipe list in the profession window)
 ProfitmancerAPI = {
-	-- profit of one item made (AH market price minus the cheapest crafting cost), and the cost
+	-- profit of one item made (AH market price after the cut, minus the cheapest crafting cost), and the cost
 	profit = function(id)
 		local cc = craftCost(id)
 		local p = price(id)
-		if cc and p and p.emv then return p.emv - cc, cc end
+		if cc and p and p.emv then return netSale(p.emv) - cc, cc end
 		return nil, cc
 	end,
 	money = money,
+	cut = ahCut, -- AH cut taken off the profit, in percent
 	vendor = function(id) return vendorBuy(id) end,
 	-- for the options window
 	dataAge = function() return dataAge() end, ageShort = ageShort, reload = function() reloadPrices() end, setup = function() showSetup() end,

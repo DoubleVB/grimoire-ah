@@ -60,6 +60,11 @@ T.navTTArrow = FR and "Utiliser la flèche de TomTom au lieu de celle de Profitm
 T.noTT = FR and "TomTom non chargé" or "TomTom not loaded"
 T.navReset = FR and "Replacer la flèche" or "Reset the arrow position"
 T.navStop = FR and "Arrêter le guidage" or "Stop the guidance"
+-- AH cut taken off craft profits ("Auction house" page)
+T.gCut = FR and "Profit des crafts" or "Craft profit"
+T.lCut = FR and "Taxe HV" or "AH cut"
+T.cut5 = FR and "5 % (faction)" or "5% (faction)"
+T.cut15 = FR and "15 % (neutre)" or "15% (neutral)"
 local LINKS = {
 	{ T.lSite, "https://doublevb.github.io/grimoire-ah/" },
 	{ T.lUpdater, "https://doublevb.github.io/grimoire-ah/#updater" },
@@ -304,6 +309,10 @@ page("ah", "INV_Hammer_15", function(pg)
 	c = newCard(pg, T.gHist)
 	cycle(c, T.lKeep, { false, 30, 90, 365 }, function() return DB().salesKeep or false end, function(v) DB().salesKeep = v or nil; if v and ProfitmancerGains and ProfitmancerGains.prune then ProfitmancerGains.prune() end end,
 		function(v) return v and T.days:format(v) or T.keepAll end)
+	endCard(c)
+	c = newCard(pg, T.gCut)
+	cycle(c, T.lCut, { 0, 5, 15 }, function() return DB().ahCut or 5 end, function(v) DB().ahCut = (v ~= 5) and v or nil; touchProf(); applyRec() end,
+		function(v) return v == 0 and T.none or v == 15 and T.cut15 or T.cut5 end)
 	endCard(c)
 end)
 

@@ -5,18 +5,15 @@ Make gold with your professions and the auction house on **WoW Forever**.
 - **Addon:** [CurseForge](https://www.curseforge.com/wow/addons/profitmancer)
 - **Website:** [doublevb.github.io/grimoire-ah](https://doublevb.github.io/grimoire-ah/)
 
-## What's new in 1.4.0
+## What's new in 1.4.1
 
-- **Recipes window** (`/pfm recipes`, or the Recipes tab under the profession window): recipes of all 9 professions with required skill, reagents, craft profit, where to get them and recipe price, plus icons, search and filters.
-- **Guidance to NPCs:** compass arrow and world map pin to vendors and trainers (`/pfm stop`), TomTom supported.
-- **Export recipes** is now a tab under the profession window.
-- **Options window** redesigned with categories, including a Recipes page.
-- **Sale pop-up minimums:** set a minimum quantity or amount.
-- **Sale alerts and history:** quantity and price are read from your sold auctions while the auction house is open; the history uses the real sale price.
+- **AH cut:** craft profits now take off the auction house cut (5% by default).
+- **Your rate:** Options > Auction house > "AH cut" (None / 5% / 15%).
+- **Where it applies:** Craft tooltip line and its %, best use (Shift), profession window, recipes window and cooldowns. Buy and market prices do not change.
+- **Website:** the cut is now taken off by default (5%), change it in Settings.
+- **In-game guide** updated: if you saw the old one, it shows once more, starting at what's new.
 
-Not every source or position is known: some recipes have none yet.
-
-1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
+1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
 
 ## The 3 parts
 
@@ -28,7 +25,7 @@ Not every source or position is known: some recipes have none yet.
 
 ## The addon
 
-- **Tooltips:** vendor price, AH price, sales per day, crafting cost, profit.
+- **Tooltips:** vendor price, AH price, sales per day, crafting cost, profit after the AH cut.
 - **Profession windows:** profit per recipe, % chance of a skill point, shopping list.
 - **Recipes window:** every listed recipe with skill, reagents, profit, source and price, and an arrow to vendors and trainers.
 - **Cooldowns:** transmutes, Mooncloth, etc., for all your characters.

@@ -19,7 +19,7 @@ Les références de lignes portent sur `grimoire-alchimiste.html` (page) et `scr
 - [x] Ajouter `LICENSE` + section contenus tiers — racine — XS (§3 P1-10)
 - [ ] `esc()` sur `aria-label`/`title`, date de graphique via `LOC` — l. 1394, 2049-2134 — XS (§4 P2-16)
 - [ ] `role="tooltip"` sur `.wtt` — l. 2827-2833 — XS (§3 P1-11)
-- [ ] Retirer `_cutfix`, afficher la commission dans l'en-tête — l. 1135, 2325 — XS (§3 P1-5)
+- [ ] Retirer `_cutfix`, afficher la commission dans l'en-tête — l. 1135, 2325 — XS (§3 P1-5) — fait : `_cutfix` retiré (migration `cut5`), 5 % par défaut ; reste : afficher la commission dans l'en-tête du tableau
 - [ ] Installeur : vérifier l'auteur dans le `.toc` avant suppression — `Install-Profitmancer.ps1` l. 54-57 — XS (§4 P2-15)
 - [ ] Dédupliquer `api`/`apiNs` — fetch-ah l. 29-38, 148-156 — XS (§4 P2-5)
 

@@ -111,14 +111,15 @@ end
 -- Caches: the name map is rebuilt when the window's list changes (or every 15 s), profits every 30 s (prices only change on a reload),
 -- and the rows are looked for again only inside the list that holds them once it is known.
 local mapCache, mapAt, mapDirty = nil, 0, true
-local profitCache, profitAt = {}, 0
+local profitCache, profitAt, profitStamp = {}, 0, nil -- emptied too when an option changes (optStamp)
 local listParent
 local function names()
 	if mapDirty or not mapCache or GetTime() - mapAt > 15 then mapCache, mapAt, mapDirty = recipeMap(), GetTime(), false end
 	return mapCache
 end
 local function profitOf(id)
-	if GetTime() - profitAt > 30 then profitCache, profitAt = {}, GetTime() end
+	local stamp = ProfitmancerDB.optStamp
+	if GetTime() - profitAt > 30 or stamp ~= profitStamp then profitCache, profitAt, profitStamp = {}, GetTime(), stamp end
 	local v = profitCache[id]
 	if v == nil then
 		local a = api()
