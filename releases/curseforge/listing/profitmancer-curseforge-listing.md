@@ -14,13 +14,11 @@ WoW Forever (Interface 16001)
 
 ## Description
 
-### What's new in 1.4.1
-- **AH cut:** craft profits now take off the auction house cut, 5 % by default.
-- **Your rate:** Options > Auction house > "AH cut" (None / 5% / 15%).
-- **Where it applies:** the Craft tooltip line and its %, best use (Shift), the profession window, the recipes window (grey "after 5% AH cut" note) and cooldowns.
-- **Buy and market prices** do not change.
-- **Website:** the cut is now taken off by default (5 %), change it in Settings.
-- **In-game guide** updated (recipes window, sale alerts, options): if you saw the old one, it shows once more, starting at what's new.
+### What's new in 1.4.2
+- **Leveling guide (website):** new default "Easy to sell" mode: it favours crafts the auction house actually buys, and each step shows sales per day.
+- **Recipe skill levels:** 154 recipes corrected for Forever (e.g. Shadoweave Pants learned at 175, not 190).
+- **Reagents:** 5 tailoring bags use 1 more cloth; SAF-T Tabs, Pincer Bites and Skywall Souffle fixed.
+- **Skill-up colours** updated on 76 recipes.
 
 **Profitmancer adds three short lines to every item tooltip, so you know at a glance what an item is worth and whether crafting it pays off.**
 

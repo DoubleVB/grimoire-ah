@@ -6,6 +6,21 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.2 is out
+
+**New**
+- **Leveling guide (website):** a new "Easy to sell" mode, now the default. It favours crafts the auction house actually buys, not the biggest paper profit.
+- **Each step** shows how many of the item sell per day.
+
+**Fixes & improvements**
+- **Recipe skill levels:** 154 recipes corrected for Forever (checked against ForeverDB and Wowhead Forever), e.g. Shadoweave Pants learned at 175, not 190.
+- **Reagents:** 5 tailoring bags use 1 more cloth, SAF-T Tabs use Linen Cloth, Pincer Bites and Skywall Souffle use Mild Spices.
+- **Skill-up colours** updated on 76 recipes.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.1 is out
 
 **New**

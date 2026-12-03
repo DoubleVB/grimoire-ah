@@ -5,15 +5,13 @@ Make gold with your professions and the auction house on **WoW Forever**.
 - **Addon:** [CurseForge](https://www.curseforge.com/wow/addons/profitmancer)
 - **Website:** [doublevb.github.io/grimoire-ah](https://doublevb.github.io/grimoire-ah/)
 
-## What's new in 1.4.1
+## What's new in 1.4.2
 
-- **AH cut:** craft profits now take off the auction house cut (5% by default).
-- **Your rate:** Options > Auction house > "AH cut" (None / 5% / 15%).
-- **Where it applies:** Craft tooltip line and its %, best use (Shift), profession window, recipes window and cooldowns. Buy and market prices do not change.
-- **Website:** the cut is now taken off by default (5%), change it in Settings.
-- **In-game guide** updated: if you saw the old one, it shows once more, starting at what's new.
+- **Leveling guide (website):** new default "Easy to sell" mode: it favours crafts the AH actually buys, and each step shows sales per day.
+- **Recipe skill levels:** 154 recipes corrected for Forever (e.g. Shadoweave Pants learned at 175, not 190).
+- **Reagents:** 5 tailoring bags use 1 more cloth; SAF-T Tabs, Pincer Bites and Skywall Souffle fixed.
 
-1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
+1.4.1 took the AH cut off craft profits; 1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
 
 ## The 3 parts
 
