@@ -89,7 +89,8 @@ local function isCommodity(id)
 	local A = C_AuctionHouse
 	if not (id and A and A.GetItemCommodityStatus and Enum and Enum.ItemCommodityStatus) then return nil end
 	local ok, st = pcall(A.GetItemCommodityStatus, id)
-	return ok and st == Enum.ItemCommodityStatus.Commodity
+	if not ok or st == nil or st == Enum.ItemCommodityStatus.Unknown then return nil end -- not loaded yet: undecided, not "item"
+	return st == Enum.ItemCommodityStatus.Commodity
 end
 local function readOwned()
 	local A = C_AuctionHouse
@@ -109,7 +110,13 @@ local function readOwned()
 			if price and sold then
 				unit, total = price / q, price -- a sold auction shows its incoming amount: already the whole sale
 			elseif price then
-				if isCommodity(id) or (isCommodity(id) == nil and q > 1) then unit, total = price, price * q else unit, total = price / q, price end
+				local com = isCommodity(id)
+				local mk = id and ProfitmancerAPI and ProfitmancerAPI.ah and ProfitmancerAPI.ah(id)
+				if q > 1 and mk and mk > 0 and price > 0 then
+					-- the client's commodity flag proved unreliable: keep the reading closest to the market price
+					com = math.abs(math.log(price / mk)) <= math.abs(math.log(price / q / mk))
+				end
+				if com or (com == nil and q > 1) then unit, total = price, price * q else unit, total = price / q, price end
 			end
 			if id and ProfitmancerLearnItem then ProfitmancerLearnItem(name, id) end
 			owned[#owned + 1] = { name = name, id = id, link = a.itemLink, qty = q, unit = unit, total = total, sold = sold, left = a.timeLeftSeconds, id2 = a.auctionID }

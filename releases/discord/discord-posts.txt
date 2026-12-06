@@ -6,6 +6,19 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.3 is out
+
+**New**
+- **Shift+click in the recipes window:** link a recipe, its item or a reagent to chat, or send its name to the auction house search box.
+
+**Fixes & improvements**
+- **Listed tab (Sales):** prices of stacked items are no longer divided by the stack size, so unit prices and the listed total are right.
+- **Sales / Shop lists tabs:** clicking Buy, Sell or Auctions now always closes them.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.2 is out
 
 **New**

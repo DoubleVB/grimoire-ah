@@ -5,7 +5,13 @@ Make gold with your professions and the auction house on **WoW Forever**.
 - **Addon:** [CurseForge](https://www.curseforge.com/wow/addons/profitmancer)
 - **Website:** [doublevb.github.io/grimoire-ah](https://doublevb.github.io/grimoire-ah/)
 
-## What's new in 1.4.2
+## What's new in 1.4.3
+
+- **Recipes window:** Shift+click a recipe, item or reagent to link it in chat or search it in the auction house.
+- **Sales > Listed:** unit prices and the listed total no longer get divided by the stack size.
+- **Sales / Shop lists tabs:** they now always close when you click Buy, Sell or Auctions.
+
+1.4.2 added the "Easy to sell" leveling guide and corrected 154 recipe skill levels.
 
 - **Leveling guide (website):** new default "Easy to sell" mode: it favours crafts the AH actually buys, and each step shows sales per day.
 - **Recipe skill levels:** 154 recipes corrected for Forever (e.g. Shadoweave Pants learned at 175, not 190).

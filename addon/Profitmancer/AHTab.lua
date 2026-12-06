@@ -70,11 +70,22 @@ end
 function A.hookTabs()
 	local h = A.host()
 	if not h then return end
-	for _, t in ipairs(tabs(h)) do
-		if not hooked[t] then
+	local function hook(t)
+		if type(t) == "table" and t.HookScript and not hooked[t] then
 			hooked[t] = true
 			t:HookScript("OnClick", function() A.hideAll() end)
 		end
+	end
+	for _, t in ipairs(tabs(h)) do hook(t) end
+	-- the window's own tab list (also the tab that was selected when we placed our buttons, which the position test skips)
+	if type(h.Tabs) == "table" then for _, t in pairs(h.Tabs) do hook(t) end end
+	for i = 1, 8 do hook(_G["AuctionFrameTab" .. i]) end
+	hook(_G["AuctionHouseFrameBuyTab"]); hook(_G["AuctionHouseFrameSellTab"]); hook(_G["AuctionHouseFrameAuctionsTab"])
+	-- whatever the way the display mode changes (tab click, keybind, other addon), our views step aside
+	if not A.modeHooked then
+		A.modeHooked = true
+		if h.SetDisplayMode then hooksecurefunc(h, "SetDisplayMode", function() A.hideAll() end) end
+		if _G.AuctionFrameTab_OnClick then hooksecurefunc("AuctionFrameTab_OnClick", function() A.hideAll() end) end
 	end
 end
 

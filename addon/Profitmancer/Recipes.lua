@@ -435,6 +435,28 @@ local function entryTip(owner, e)
 	if not ok then GameTooltip:AddLine(entryName(e) or "?", 1, 1, 1) end
 	GameTooltip:Show()
 end
+-- Shift+click (the game's usual link shortcut): link into the open chat box, else put the name in the auction house search box
+local function linkClick(id, e)
+	if not IsShiftKeyDown() then return false end
+	local link, name
+	if id then local n, l = GetItemInfo(id); name, link = n, l
+	elseif e and e.spell then
+		name = entryName(e)
+		link = GetSpellLink and GetSpellLink(e.spell)
+		if not link and C_Spell and C_Spell.GetSpellLink then link = C_Spell.GetSpellLink(e.spell) end
+	end
+	name = name or (e and entryName(e))
+	local chat = ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow()
+	if chat and chat:IsVisible() and (link or name) then ChatEdit_InsertLink(link or name); return true end
+	if not name then return true end
+	local box = (AuctionHouseFrame and AuctionHouseFrame.SearchBar and AuctionHouseFrame.SearchBar.SearchBox) or BrowseName
+	if box and box.SetText then
+		box:SetText(name); box:SetFocus(); box:SetCursorPosition(strlenutf8 and strlenutf8(name) or #name)
+		return true
+	end
+	if chat == nil and ChatEdit_InsertLink then ChatEdit_InsertLink(link or name) end
+	return true
+end
 -- a thin vertical scroll bar; onChange(value) when it moves
 local function scrollBar(parent, onChange)
 	local s = CreateFrame("Slider", nil, parent)
@@ -995,6 +1017,7 @@ function drawDetail(keepScroll)
 			local hl = row:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 1, 1, 0.06)
 			row:SetScript("OnEnter", function(self) if self.id then itemTip(self, self.id) end end)
 			row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+			row:SetScript("OnClick", function(self) if self.id then linkClick(self.id) end end)
 			d.reagRows[i] = row
 		end
 		row.id = x[1]
@@ -1184,7 +1207,7 @@ local function build()
 		r.price = label(r, "", "GameFontHighlightSmall"); r.price:SetPoint("RIGHT", r.tag, "LEFT", -4, 0); r.price:SetWidth(76); r.price:SetJustifyH("RIGHT"); r.price:SetWordWrap(false)
 		r.icon = r:CreateTexture(nil, "ARTWORK"); r.icon:SetSize(16, 16); r.icon:SetPoint("LEFT", 48, 0); r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 		r.name = label(r, "", "GameFontHighlightSmall"); r.name:SetPoint("LEFT", 68, 0); r.name:SetPoint("RIGHT", r.price, "LEFT", -4, 0); r.name:SetWordWrap(false)
-		r:SetScript("OnClick", function(self) if self.e then selectEntry(self.e) end end)
+		r:SetScript("OnClick", function(self) if self.e then if not linkClick(self.e.id, self.e) then selectEntry(self.e) end end end)
 		r:SetScript("OnEnter", function(self)
 			if not self.e then return end
 			entryTip(self, self.e)
@@ -1215,6 +1238,7 @@ local function build()
 	d.icon = ib:CreateTexture(nil, "ARTWORK"); d.icon:SetAllPoints(); d.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	ib:SetScript("OnEnter", function(self) if cur.sel then entryTip(self, cur.sel) end end)
 	ib:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	ib:SetScript("OnClick", function() if cur.sel then linkClick(cur.sel.id, cur.sel) end end)
 	d.name = label(right, "", "GameFontNormalLarge"); d.name:SetPoint("TOPLEFT", ib, "TOPRIGHT", 10, -2); d.name:SetPoint("RIGHT", -12, 0); d.name:SetWordWrap(false)
 	d.sub = label(right, "", "GameFontHighlightSmall"); d.sub:SetPoint("TOPLEFT", d.name, "BOTTOMLEFT", 0, -4)
 	-- below the Compass / Map pin bar, the whole detail scrolls (requirements, reagents, profit, sources)
