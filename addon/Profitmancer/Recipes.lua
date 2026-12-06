@@ -1046,7 +1046,8 @@ function drawDetail(keepScroll)
 		parts[#parts + 1] = T.gain:format((pr >= 0 and "|cff1eff00" or "|cffff5a4a") .. money(pr, true) .. "|r") .. (cut > 0 and (" |cff9e9e9e" .. T.cut:format(cut) .. "|r") or "")
 	end
 	d.profit:ClearAllPoints(); d.profit:SetPoint("TOPLEFT", 16, y); d.profit:SetWidth(W - 4)
-	d.profit:SetText(#parts > 0 and table.concat(parts, "  ·  ") or ("|cff9e9e9e" .. T.noPrice .. "|r"))
+	local warn = A and e.id and A.warn and A.warn(e.id) -- a reagent or the product has an old or fast-moving price
+	d.profit:SetText((#parts > 0 and table.concat(parts, "  ·  ") or ("|cff9e9e9e" .. T.noPrice .. "|r")) .. (warn and ("\n|cffffd100! " .. A.warnText(warn) .. "|r") or ""))
 	y = y - (d.profit:GetStringHeight() or 14) - 10
 
 	-- where to get it

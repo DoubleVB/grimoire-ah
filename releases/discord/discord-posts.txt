@@ -6,6 +6,20 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.4 is out
+
+**New**
+- **Live prices:** when you search an item at the auction house, Profitmancer remembers what it saw and uses it right away, before the hourly price file.
+- **Real cost of a craft:** reagents are priced for a batch of crafts, walking up the listings, so a big purchase no longer looks cheaper than it is.
+- **Price warnings:** a yellow "!" shows when a price is old or an item moves fast, in the tooltip and in the recipes window.
+
+**Fixes & improvements**
+- The price file now also holds the unit price for 20 and for 100 units.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.3 is out
 
 **New**

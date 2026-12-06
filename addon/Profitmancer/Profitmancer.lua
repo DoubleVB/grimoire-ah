@@ -47,6 +47,9 @@ local L = FR and {
 }
 
 ProfitmancerDB = ProfitmancerDB or {}
+L.live = FR and "HV en direct" or "Live AH view"
+L.warnP = FR and { old = "Prix ancien : vérifie à l'HV.", fast = "Objet qui bouge vite : vérifie à l'HV." } or { old = "Old price: check the AH.", fast = "Fast-moving item: check the AH." }
+L.warnC = FR and { old = "Des prix de composants sont anciens : vérifie à l'HV avant de crafter.", fast = "Un composant bouge vite : vérifie son prix à l'HV avant de crafter." } or { old = "Some prices are old: check the AH before crafting.", fast = "A reagent moves fast: check its AH price before crafting." }
 
 -- ——— Indexes built once from the static data ———
 local byProduct, usedIn = {}, {}
@@ -115,27 +118,102 @@ local function price(id)
 	if v == nil then v = priceRaw(id) or false; priceCache[id] = v end
 	return v or nil
 end
+-- ——— Live view: what the auction house itself showed when you searched an item (newer than any file) ———
+local function marketKey() return (GetNormalizedRealmName and GetNormalizedRealmName() or GetRealmName() or "?") .. "-" .. (UnitFactionGroup("player") or "?") end
+local function recordLive(id, rows)
+	if not id or #rows == 0 then return end
+	table.sort(rows, function(a, b) return a[1] < b[1] end)
+	local tot = 0
+	for _, r in ipairs(rows) do tot = tot + r[2] end
+	if tot <= 0 then return end
+	local lim, n, sum = math.max(1, tot * 0.15), 0, 0 -- same maths as the price file: average of the cheapest 15%
+	for _, r in ipairs(rows) do local take = math.min(r[2], lim - n); sum = sum + r[1] * take; n = n + take; if n >= lim then break end end
+	local lad = {}
+	for i = 1, math.min(#rows, 30) do lad[i] = { rows[i][1], rows[i][2] } end
+	ProfitmancerDB.live = ProfitmancerDB.live or {}
+	ProfitmancerDB.live[id] = { t = time(), mk = marketKey(), emv = math.floor(sum / n + 0.5), min = rows[1][1], qty = tot, lad = lad }
+	priceCache = {}
+end
+local liveEv = CreateFrame("Frame")
+liveEv:RegisterEvent("COMMODITY_SEARCH_RESULTS_UPDATED")
+liveEv:RegisterEvent("PLAYER_LOGIN")
+liveEv:SetScript("OnEvent", function(_, ev, arg)
+	local A = C_AuctionHouse
+	if ev == "PLAYER_LOGIN" then -- forget observations older than a week
+		local lv = ProfitmancerDB.live
+		if lv then for id, e in pairs(lv) do if type(e) ~= "table" or not e.t or time() - e.t > 7 * 86400 then lv[id] = nil end end end
+		return
+	end
+	if not A then return end
+	local rows, id = {}, nil
+	if ev == "COMMODITY_SEARCH_RESULTS_UPDATED" and type(arg) == "number" and A.GetNumCommoditySearchResults and A.GetCommoditySearchResultInfo then
+		id = arg
+		local ok, num = pcall(A.GetNumCommoditySearchResults, id)
+		for i = 1, (ok and num or 0) do
+			local ok2, r = pcall(A.GetCommoditySearchResultInfo, id, i)
+			if ok2 and r and r.unitPrice and r.unitPrice > 0 and (r.quantity or 0) > 0 then rows[#rows + 1] = { r.unitPrice, r.quantity } end
+		end
+	end
+	pcall(recordLive, id, rows)
+end)
+
 function priceRaw(id)
 	local D = pickMarket()
 	local c = D and D.p and D.p[id]
 	local cloudAge = D and D.t and (time() - D.t) or nil
+	local lv = ProfitmancerDB.live and ProfitmancerDB.live[id]
+	if lv and lv.mk == marketKey() and time() - lv.t < 6 * 3600 and not (D and D.t and D.t > lv.t) then
+		return { emv = lv.emv, min = lv.min, qty = lv.qty, sold = c and c[4] >= 0 and c[4] or nil, src = "live", age = time() - lv.t, lad = lv.lad }
+	end
 	local ap, aage = auctionator(id)
 	if c and (cloudAge < 6 * 3600 or not ap or (aage and aage > 0)) then
-		return { emv = c[1], min = c[2], qty = c[3], sold = c[4] >= 0 and c[4] or nil, src = "cloud", age = cloudAge }
+		return { emv = c[1], min = c[2], qty = c[3], sold = c[4] >= 0 and c[4] or nil, src = "cloud", age = cloudAge, a20 = c[5], a100 = c[6] }
 	end
 	if ap then
 		return { emv = ap, min = ap, qty = c and c[3] or nil, sold = c and c[4] >= 0 and c[4] or nil, src = "auctionator", days = aage }
 	end
-	if c then return { emv = c[1], min = c[2], qty = c[3], sold = c[4] >= 0 and c[4] or nil, src = "cloud", age = cloudAge } end
+	if c then return { emv = c[1], min = c[2], qty = c[3], sold = c[4] >= 0 and c[4] or nil, src = "cloud", age = cloudAge, a20 = c[5], a100 = c[6] } end
 	return nil
 end
 
 local function vendorBuy(id) return S.vend[faction()][id] end
 
--- Reagent cost: the cheaper of the vendor and the AH
-local function cost(id)
+-- Price per unit when buying n units: walks the listings seen live, or the 20/100-unit points of the price file;
+-- without either (or for n = nil) the market price
+local function unitFor(p, n)
+	if not n then return p.emv end
+	if p.lad then
+		local got, spent = 0, 0
+		for _, r in ipairs(p.lad) do local take = math.min(r[2], n - got); spent = spent + r[1] * take; got = got + take; if got >= n then break end end
+		if got < n and #p.lad > 0 then spent = spent + p.lad[#p.lad][1] * (n - got); got = n end
+		return got > 0 and spent / got or p.emv
+	end
+	if p.a20 and p.min then
+		if n <= 20 then return p.min + (p.a20 - p.min) * math.max(0, n - 1) / 19 end
+		local a100 = p.a100 or p.a20
+		if n <= 100 then return p.a20 + (a100 - p.a20) * (n - 20) / 80 end
+		return a100
+	end
+	return p.emv
+end
+-- A craft is priced as if you made a batch of this many (reagents are bought in bulk, which climbs the price)
+local BATCH = 10
+
+-- Warning on a price: old, or an item that sells its whole stock within a day while the price is not fresh
+local function warnOf(p)
+	if not p then return nil end
+	if p.src == "auctionator" then return (p.days and p.days >= 1) and "old" or nil end
+	local a = p.age
+	if not a then return nil end
+	if a > 7200 then return "old" end
+	if a > 1800 and p.sold and p.qty and p.qty > 0 and p.sold >= p.qty then return "fast" end
+	return nil
+end
+
+-- Reagent cost: the cheaper of the vendor and the AH (n = how many you buy)
+local function cost(id, n)
 	local v, p = vendorBuy(id), price(id)
-	local a = p and p.emv
+	local a = p and p.emv and unitFor(p, n)
 	if v and (not a or v <= a) then return v, "vendor" end
 	return a, "ah"
 end
@@ -150,7 +228,7 @@ local function craftCost(id)
 	for _, r in ipairs(byProduct[id] or {}) do
 		local total, ok = 0, true
 		for _, x in ipairs(r[5]) do
-			local c = cost(x[1])
+			local c = cost(x[1], x[2] * BATCH)
 			if not c then ok = false break end
 			total = total + c * x[2]
 		end
@@ -160,6 +238,20 @@ local function craftCost(id)
 		end
 	end
 	return best, bestRec or (byProduct[id] and byProduct[id][1])
+end
+
+-- Warning for a craft: its reagents (the ones bought at the AH) and its product
+local function craftWarn(id)
+	local _, rec = craftCost(id)
+	local worst = warnOf(price(id))
+	for _, x in ipairs(rec and rec[5] or {}) do
+		local v, p = vendorBuy(x[1]), price(x[1])
+		if p and not (v and p.emv and v <= p.emv) then
+			local w = warnOf(p)
+			if w == "fast" or (w and not worst) then worst = w end
+		end
+	end
+	return worst
 end
 
 -- ——— Formatting ———
@@ -175,6 +267,11 @@ local function money(c, signed)
 	return sign .. cp .. CO
 end
 local function ageText(p)
+	if p.src == "live" then
+		local a = p.age or 0
+		local t = a < 3600 and (math.floor(a / 60) .. " " .. L.min) or (math.floor(a / 3600) .. " " .. L.hours)
+		return L.live .. " · " .. (FR and (L.ago .. " " .. t) or (t .. " ago"))
+	end
 	if p.src == "auctionator" then
 		if p.days == 0 then return "Auctionator · " .. L.today end
 		return "Auctionator · " .. (p.days and ((FR and L.ago .. " " or "") .. p.days .. " " .. L.days) or "?")
@@ -221,6 +318,8 @@ local function addInfo(tt, id)
 	if ProfitmancerDB.noAH then -- line turned off in the options
 	elseif p then sideLine(tt, L.ahL, money(p.emv) .. perDay, WHITE)
 	else sideLine(tt, L.ahL, L.notListed, GREY) end
+	local pw = p and warnOf(p)
+	if pw and not ProfitmancerDB.noAH then tt:AddLine("  ! " .. L.warnP[pw], YEL[1], YEL[2], YEL[3]) end
 	-- 3. Craft: cost of one craft, then the profit when it is sold at the AH
 	if isProduct and not ProfitmancerDB.noCraft then
 		if cc and p and p.emv then
@@ -230,6 +329,8 @@ local function addInfo(tt, id)
 			sideLine(tt, L.craftL, money(cc) .. "  " .. c .. money(pr, true) .. " (" .. (pct >= 0 and "+" or "") .. pct .. "%)|r", WHITE)
 		elseif cc then sideLine(tt, L.craftL, money(cc), WHITE)
 		end
+		local cw = craftWarn(id)
+		if cw then tt:AddLine("  ! " .. L.warnC[cw], YEL[1], YEL[2], YEL[3]) end
 	end
 
 	-- Details with Shift
@@ -476,6 +577,8 @@ ProfitmancerAPI = {
 		if cc and p and p.emv then return netSale(p.emv) - cc, cc end
 		return nil, cc
 	end,
+	warn = function(id) return craftWarn(id) end, -- nil, "old" or "fast": a price of this craft may be out of date
+	warnText = function(w) return L.warnC[w] end,
 	money = money,
 	cut = ahCut, -- AH cut taken off the profit, in percent
 	vendor = function(id) return vendorBuy(id) end,

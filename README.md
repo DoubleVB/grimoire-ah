@@ -5,19 +5,13 @@ Make gold with your professions and the auction house on **WoW Forever**.
 - **Addon:** [CurseForge](https://www.curseforge.com/wow/addons/profitmancer)
 - **Website:** [doublevb.github.io/grimoire-ah](https://doublevb.github.io/grimoire-ah/)
 
-## What's new in 1.4.3
+## What's new in 1.4.4
 
-- **Recipes window:** Shift+click a recipe, item or reagent to link it in chat or search it in the auction house.
-- **Sales > Listed:** unit prices and the listed total no longer get divided by the stack size.
-- **Sales / Shop lists tabs:** they now always close when you click Buy, Sell or Auctions.
+- **Live prices:** searching an item at the AH updates its price right away, ahead of the hourly price file.
+- **Real craft cost:** reagents are priced for a batch of crafts, walking up the listings.
+- **Price warnings:** a yellow "!" when a price is old or an item moves fast.
 
-1.4.2 added the "Easy to sell" leveling guide and corrected 154 recipe skill levels.
-
-- **Leveling guide (website):** new default "Easy to sell" mode: it favours crafts the AH actually buys, and each step shows sales per day.
-- **Recipe skill levels:** 154 recipes corrected for Forever (e.g. Shadoweave Pants learned at 175, not 190).
-- **Reagents:** 5 tailoring bags use 1 more cloth; SAF-T Tabs, Pincer Bites and Skywall Souffle fixed.
-
-1.4.1 took the AH cut off craft profits; 1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
+1.4.3 added Shift+click links in the recipes window and fixed the Listed tab and tab closing; 1.4.2 added the "Easy to sell" leveling guide and corrected 154 recipe skill levels; 1.4.1 took the AH cut off craft profits; 1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
 
 ## The 3 parts
 

@@ -125,6 +125,10 @@ function priceTable(auctions) {
     const l = by[id].sort((x, y) => x[0] - y[0]); const tot = l.reduce((s, x) => s + x[1], 0); const lim = Math.max(1, tot * 0.15);
     let n = 0, sum = 0; for (const [p, q] of l) { const take = Math.min(q, lim - n); sum += p * take; n += take; if (n >= lim) break; }
     prices[id] = [Math.round(l[0][0]), Math.round(sum / n), tot];
+    // what buying 20 and 100 units really costs per unit (walking up the listings): the market price is an average of the
+    // cheapest 15% of the stock and hides that a bigger purchase climbs the price ladder
+    const depth = want => { let got = 0, cost = 0; for (const [p, q] of l) { const take = Math.min(q, want - got); cost += p * take; got += take; if (got >= want) break; } return got >= want ? Math.round(cost / got) : null; };
+    const a20 = depth(20); if (a20 != null) { prices[id].push(a20); const a100 = depth(100); if (a100 != null) prices[id].push(a100); }
   }
   return prices;
 }
@@ -150,9 +154,9 @@ function sold24(snaps, t) {
 }
 
 const esc = s => String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r/g, "\\r").replace(/\n/g, "\\n");
-// rows from a catalog ({id: [EMV, lowest, quantity, sold 24 h]})
-const luaRows = cat => Object.keys(cat).sort((a, b) => a - b).map(id => { const [mk, mn, q, sd] = cat[id]; return `[${id}]={${mk},${mn},${q},${sd ?? -1}}`; }).join(",\n");
-const HEAD = "-- {EMV, lowest buyout, quantity listed, sold in the last 24 h (-1 = not enough history)} in copper\n";
+// rows from a catalog ({id: [EMV, lowest, quantity, sold 24 h, price per unit for 20, for 100]})
+const luaRows = cat => Object.keys(cat).sort((a, b) => a - b).map(id => { const [mk, mn, q, sd, a20, a100] = cat[id]; return `[${id}]={${mk},${mn},${q},${sd ?? -1}${a20 != null ? "," + a20 + "," + (a100 ?? a20) : ""}}`; }).join(",\n");
+const HEAD = "-- {EMV, lowest buyout, quantity listed, sold in the last 24 h (-1 = not enough history), unit price to buy 20, to buy 100} in copper\n";
 function luaFile(g, t, cat, name = "ProfitmancerData") {
   return `-- Profitmancer price data · ${String(g.label).replace(/[\r\n]+/g, " ")} · generated ${new Date(t).toISOString()}\n` + HEAD +
     `${name}={v=1,t=${Math.floor(t / 1000)},key="${esc(g.key)}",ah="${esc(g.label)}",rs="${esc(g.rs)}",p={\n` + luaRows(cat) + `\n}}\n`;
@@ -277,10 +281,10 @@ for (const g of groups) {
     if (!qbuf.snaps.some(x => Math.abs(x.t - t) < 60000)) { const q = {}; for (const id in prices) q[id] = [prices[id][2]]; qbuf.snaps.push({ t, items: q }); }
     qbuf.snaps = qbuf.snaps.filter(x => x.t >= t - 26 * 3600000).sort((a, b) => a.t - b.t);
     const sold = Object.assign(sold24(snapsFile.snaps, t), sold24(qbuf.snaps, t));
-    const catalog = {}; for (const id in prices) { const [mn, mk, q] = prices[id]; catalog[id] = [mk, mn, q, sold[id] ?? -1]; }
+    const catalog = {}; for (const id in prices) { const [mn, mk, q, a20, a100] = prices[id]; catalog[id] = [mk, mn, q, sold[id] ?? -1]; if (a20 != null) catalog[id].push(a20, a100 ?? a20); }
     await writeFile(`${dir}/qty24.json`, JSON.stringify(qbuf));
     await writeFile(`${dir}/catalog.json`, JSON.stringify({ v: 1, t, key: g.key, label: g.label, items: catalog }));
-    const latest = { v: 1, t, key: g.key, label: g.label, count: auctions.length, ah: g.ids, prices };
+    const latest = { v: 1, t, key: g.key, label: g.label, count: auctions.length, ah: g.ids, prices: Object.fromEntries(Object.entries(prices).map(([id, r]) => [id, r.slice(0, 3)])) };
     await writeFile(`${dir}/latest.json`, JSON.stringify(latest));
     await writeFile(`${dir}/snaps.json`, JSON.stringify(snapsFile));
     await writeFile(`${dir}/ProfitmancerData.lua`, luaFile(g, t, catalog));
