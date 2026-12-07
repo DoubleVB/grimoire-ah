@@ -6,6 +6,20 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.5 is out
+
+**New**
+- **Ctrl+click in the recipes window:** try an item on your character.
+- **New notifications:** a clearer pop-up for ready cooldowns and auction sales.
+
+**Fixes & improvements**
+- Live prices are only saved once the auction house has sent the full list.
+- Price warnings no longer flag reagents you buy elsewhere than the AH.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.4 is out
 
 **New**

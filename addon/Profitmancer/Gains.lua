@@ -302,12 +302,13 @@ local function showToast()
 	local more = #queue
 	queue = more > 3 and {} or queue -- many at once: one pop-up says how many more, the chat lists them
 	toast.icon:SetTexture(r.icon)
-	toast.title:SetText(T.toastTitle .. (r.money and (" · " .. r.money) or ""))
-	toast.text:SetText(r.name .. (more > 3 and ("  |cff9e9e9e" .. T.more:format(more) .. "|r") or ""))
+	toast.title:SetText(T.toastTitle)
+	toast.text:SetText(r.name)
+	toast.sub:SetText((r.qty and ("×" .. r.qty .. "  ") or "") .. (r.money or "") .. (more > 3 and ("  |cff9e9e9e" .. T.more:format(more) .. "|r") or ""))
 	toast.link, toast.unlocked, toast.hold = r.link, false, false
 	local pos = ProfitmancerDB.saleToastPos
 	toast:ClearAllPoints()
-	if pos then toast:SetPoint("CENTER", UIParent, "CENTER", pos[1], pos[2]) else toast:SetPoint("TOP", UIParent, "TOP", 0, -215) end
+	if pos then toast:SetPoint("CENTER", UIParent, "CENTER", pos[1], pos[2]) else toast:SetPoint("TOP", UIParent, "TOP", 0, -235) end
 	toast.t = 0; toast:SetAlpha(0); toast:Show()
 	if not ProfitmancerDB.saleSoundOff and PlaySound and SOUNDKIT and SOUNDKIT.LOOT_WINDOW_COIN_SOUND then pcall(PlaySound, SOUNDKIT.LOOT_WINDOW_COIN_SOUND) end
 end
@@ -317,7 +318,7 @@ local function popup(item, name, qty, total, unit)
 	local link = item:match("|H(item:[^|]+)|h")
 	queue[#queue + 1] = {
 		icon = ProfitmancerAH.icon(link and tonumber(link:match("item:(%d+)")), name),
-		name = item:gsub("|T.-|t ", "", 1) .. (qty and (" ×" .. qty) or ""), -- the pop-up has its own big icon
+		name = item:gsub("|T.-|t ", "", 1), qty = qty, -- the pop-up has its own big icon
 		money = total and coins(total, "0:0:2:0") or unit and T.each:format(coins(unit, "0:0:2:0")), link = link,
 	}
 	showToast()

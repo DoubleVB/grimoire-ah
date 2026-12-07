@@ -328,7 +328,7 @@ end
 -- The notification frame itself, also used for auction sales (Gains.lua). The caller sets OnClick and OnEnter.
 function ProfitmancerMakeToast(frameName, posKey)
 	local toast = CreateFrame("Button", frameName, UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-	toast:SetSize(330, 66); toast:SetFrameStrata("DIALOG"); toast:SetClampedToScreen(true)
+	toast:SetSize(340, 80); toast:SetFrameStrata("DIALOG"); toast:SetClampedToScreen(true)
 	toast:SetMovable(true); toast:RegisterForDrag("LeftButton")
 	toast:SetScript("OnDragStart", function(self) if self.unlocked then self:StartMoving() end end)
 	toast:SetScript("OnDragStop", function(self)
@@ -336,20 +336,29 @@ function ProfitmancerMakeToast(frameName, posKey)
 		local x, y = self:GetCenter(); local ux, uy = UIParent:GetCenter()
 		if x and ux then ProfitmancerDB[posKey] = { math.floor(x - ux + 0.5), math.floor(y - uy + 0.5) } end
 	end)
+	-- dark box, square icon in a glowing gold frame, three lines of text
 	if toast.SetBackdrop then
-		toast:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 14, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
-		toast:SetBackdropColor(0.07, 0.055, 0.04, 0.95); toast:SetBackdropBorderColor(1, 0.82, 0.2)
+		toast:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 16, insets = { left = 4, right = 4, top = 4, bottom = 4 } })
+		toast:SetBackdropColor(0.03, 0.03, 0.03, 0.94); toast:SetBackdropBorderColor(0.75, 0.75, 0.75)
 	end
-	toast.icon = toast:CreateTexture(nil, "ARTWORK"); toast.icon:SetSize(42, 42); toast.icon:SetPoint("LEFT", 12, 0)
-	local ig = toast:CreateTexture(nil, "OVERLAY"); ig:SetTexture("Interface\\Buttons\\UI-ActionButton-Border"); ig:SetBlendMode("ADD"); ig:SetVertexColor(1, 0.82, 0)
-	ig:SetPoint("CENTER", toast.icon, "CENTER"); ig:SetSize(78, 78)
-	toast.title = toast:CreateFontString(nil, "OVERLAY", "GameFontNormal"); toast.title:SetPoint("TOPLEFT", toast.icon, "TOPRIGHT", 10, -2); toast.title:SetPoint("RIGHT", -10, 0); toast.title:SetJustifyH("LEFT")
-	toast.text = toast:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); toast.text:SetPoint("TOPLEFT", toast.title, "BOTTOMLEFT", 0, -4); toast.text:SetPoint("RIGHT", -10, 0); toast.text:SetJustifyH("LEFT"); toast.text:SetWordWrap(false)
+	local gold = toast:CreateTexture(nil, "BORDER"); gold:SetColorTexture(0.95, 0.72, 0.18); gold:SetSize(56, 56); gold:SetPoint("LEFT", 12, 0)
+	toast.icon = toast:CreateTexture(nil, "ARTWORK"); toast.icon:SetSize(50, 50); toast.icon:SetPoint("CENTER", gold); toast.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+	local glow = toast:CreateTexture(nil, "OVERLAY"); glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border"); glow:SetBlendMode("ADD")
+	glow:SetVertexColor(1, 0.78, 0.2); glow:SetSize(100, 100); glow:SetPoint("CENTER", gold)
+	toast.glow = glow
+	local function line(font, y)
+		local fs = toast:CreateFontString(nil, "OVERLAY", font)
+		fs:SetPoint("TOPLEFT", 80, y); fs:SetPoint("RIGHT", -12, 0); fs:SetJustifyH("LEFT"); fs:SetWordWrap(false)
+		return fs
+	end
+	toast.title, toast.text, toast.sub = line("GameFontNormal", -13), line("GameFontHighlightLarge", -31), line("GameFontHighlight", -52)
 	toast:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	toast:SetScript("OnLeave", function(self) if not self.unlocked then self.hold = false end; GameTooltip:Hide() end)
 	toast:SetScript("OnUpdate", function(self, el)
 		if self.hold then return end
 		self.t = (self.t or 0) + el
+		-- a flash of light when it appears, then a soft glow
+		self.glow:SetAlpha(0.35 + 0.65 * math.max(0, 1 - self.t / 1.5))
 		if self.t < 0.3 then self:SetAlpha(self.t / 0.3)
 		elseif self.t > (ProfitmancerDB.cdToastDur or 6) then
 			local d = ProfitmancerDB.cdToastDur or 6
@@ -380,7 +389,8 @@ local function notify()
 	local r = queue[1]
 	toast.icon:SetTexture(r.icon or "Interface\\Icons\\INV_Misc_PocketWatch_01")
 	toast.title:SetText(#queue > 1 and T.titleN:format(#queue) or T.title)
-	toast.text:SetText(r.name .. "  " .. profitText(r.profit) .. (#queue > 1 and ("|cff9e9e9e" .. T.more:format(#queue - 1) .. "|r") or ""))
+	toast.text:SetText(r.name)
+	toast.sub:SetText(profitText(r.profit) .. (#queue > 1 and ("  |cff9e9e9e" .. T.more:format(#queue - 1) .. "|r") or ""))
 	toast.prof = r.e.prof
 	toast.unlocked = false
 	local pos = ProfitmancerDB.cdToastPos

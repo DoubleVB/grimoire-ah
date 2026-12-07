@@ -5,13 +5,13 @@ Make gold with your professions and the auction house on **WoW Forever**.
 - **Addon:** [CurseForge](https://www.curseforge.com/wow/addons/profitmancer)
 - **Website:** [doublevb.github.io/grimoire-ah](https://doublevb.github.io/grimoire-ah/)
 
-## What's new in 1.4.4
+## What's new in 1.4.5
 
-- **Live prices:** searching an item at the AH updates its price right away, ahead of the hourly price file.
-- **Real craft cost:** reagents are priced for a batch of crafts, walking up the listings.
-- **Price warnings:** a yellow "!" when a price is old or an item moves fast.
+- **Ctrl+click in the recipes window:** try an item on your character.
+- **New notifications** for ready cooldowns and auction sales.
+- Fixes to live prices and price warnings.
 
-1.4.3 added Shift+click links in the recipes window and fixed the Listed tab and tab closing; 1.4.2 added the "Easy to sell" leveling guide and corrected 154 recipe skill levels; 1.4.1 took the AH cut off craft profits; 1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
+1.4.4 added live AH prices, batch craft cost and price warnings; 1.4.3 added Shift+click links in the recipes window and fixed the Listed tab and tab closing; 1.4.2 added the "Easy to sell" leveling guide and corrected 154 recipe skill levels; 1.4.1 took the AH cut off craft profits; 1.4.0 added the recipes window, NPC guidance and a new options window; 1.3.9 added the on-screen sale notification and clearer sale messages. All release notes: [`releases/discord/discord-posts.txt`](releases/discord/discord-posts.txt).
 
 ## The 3 parts
 

@@ -49,7 +49,7 @@ local L = FR and {
 ProfitmancerDB = ProfitmancerDB or {}
 L.live = FR and "HV en direct" or "Live AH view"
 L.warnP = FR and { old = "Prix ancien : vérifie à l'HV.", fast = "Objet qui bouge vite : vérifie à l'HV." } or { old = "Old price: check the AH.", fast = "Fast-moving item: check the AH." }
-L.warnC = FR and { old = "Des prix de composants sont anciens : vérifie à l'HV avant de crafter.", fast = "Un composant bouge vite : vérifie son prix à l'HV avant de crafter." } or { old = "Some prices are old: check the AH before crafting.", fast = "A reagent moves fast: check its AH price before crafting." }
+L.warnC = FR and { old = "Des prix de composants sont anciens : vérifie à l'HV avant de crafter.", fast = "Un prix bouge vite : vérifie à l'HV avant de crafter." } or { old = "Some prices are old: check the AH before crafting.", fast = "A price moves fast: check the AH before crafting." }
 
 -- ——— Indexes built once from the static data ———
 local byProduct, usedIn = {}, {}
@@ -148,6 +148,8 @@ liveEv:SetScript("OnEvent", function(_, ev, arg)
 	local rows, id = {}, nil
 	if ev == "COMMODITY_SEARCH_RESULTS_UPDATED" and type(arg) == "number" and A.GetNumCommoditySearchResults and A.GetCommoditySearchResultInfo then
 		id = arg
+		-- results come in pages: a partial list would give a wrong price and quantity
+		if A.HasFullCommoditySearchResults and not A.HasFullCommoditySearchResults(id) then return end
 		local ok, num = pcall(A.GetNumCommoditySearchResults, id)
 		for i = 1, (ok and num or 0) do
 			local ok2, r = pcall(A.GetCommoditySearchResultInfo, id, i)
@@ -245,8 +247,8 @@ local function craftWarn(id)
 	local _, rec = craftCost(id)
 	local worst = warnOf(price(id))
 	for _, x in ipairs(rec and rec[5] or {}) do
-		local v, p = vendorBuy(x[1]), price(x[1])
-		if p and not (v and p.emv and v <= p.emv) then
+		local p = price(x[1])
+		if p and select(2, cost(x[1], x[2] * BATCH)) == "ah" then
 			local w = warnOf(p)
 			if w == "fast" or (w and not worst) then worst = w end
 		end

@@ -435,8 +435,17 @@ local function entryTip(owner, e)
 	if not ok then GameTooltip:AddLine(entryName(e) or "?", 1, 1, 1) end
 	GameTooltip:Show()
 end
+-- Ctrl+click (the game's dressing room shortcut): try the item on the character
 -- Shift+click (the game's usual link shortcut): link into the open chat box, else put the name in the auction house search box
 local function linkClick(id, e)
+	if id and IsModifiedClick("DRESSUP") then
+		local _, link = GetItemInfo(id)
+		-- items that cannot be tried on keep the normal click
+		if DressUpItemLink and DressUpItemLink(link or ("item:" .. id)) then
+			if DressUpFrame then DressUpFrame:SetFrameStrata("DIALOG"); DressUpFrame:Raise() end
+			return true
+		end
+	end
 	if not IsShiftKeyDown() then return false end
 	local link, name
 	if id then local n, l = GetItemInfo(id); name, link = n, l
