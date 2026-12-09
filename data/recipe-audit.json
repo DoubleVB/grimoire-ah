@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03T13:14:24.693Z",
- "credit": "Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71139. Reuse requires this credit: see NOTICE.txt (GPL-3.0 section 7(b)).",
+ "generated": "2026-12-09T14:26:43.890Z",
+ "credit": "Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71346. Reuse requires this credit: see NOTICE.txt (GPL-3.0 section 7(b)).",
  "ours": "profitmancer.html (Wowhead Forever snapshot)",
  "known_ingame": {
   "tail:10002": 175,
@@ -14,7 +14,7 @@
   "fdb_unverified_differs": 169,
   "suspect_classic": 88,
   "known_ingame": 5,
-  "fdb_no_data": 161
+  "fdb_no_data": 143
  },
  "orangeAlreadyMatchesFdb": 0,
  "summary": {
@@ -54,7 +54,7 @@
    "matched": 429,
    "unmatchedOurs": 0,
    "unmatchedFdb": 77,
-   "unmatchedFdbNotSpeculative": 75,
+   "unmatchedFdbNotSpeculative": 56,
    "unmatchedFdbNoItem": 0,
    "fdb_verified_differs": 2,
    "fdb_unverified_differs": 50,
@@ -73,7 +73,7 @@
    "matched": 510,
    "unmatchedOurs": 0,
    "unmatchedFdb": 83,
-   "unmatchedFdbNotSpeculative": 81,
+   "unmatchedFdbNotSpeculative": 59,
    "unmatchedFdbNoItem": 0,
    "fdb_verified_differs": 7,
    "fdb_unverified_differs": 58,
@@ -91,13 +91,13 @@
    "matched": 409,
    "unmatchedOurs": 0,
    "unmatchedFdb": 62,
-   "unmatchedFdbNotSpeculative": 58,
+   "unmatchedFdbNotSpeculative": 40,
    "unmatchedFdbNoItem": 0,
    "fdb_verified_differs": 0,
    "fdb_unverified_differs": 59,
    "suspect_classic": 9,
    "known_ingame": 5,
-   "fdb_no_data": 38,
+   "fdb_no_data": 20,
    "byField": {
     "skill": 59
    }
@@ -126,7 +126,7 @@
    "matched": 56,
    "unmatchedOurs": 0,
    "unmatchedFdb": 206,
-   "unmatchedFdbNotSpeculative": 201,
+   "unmatchedFdbNotSpeculative": 200,
    "unmatchedFdbNoItem": 180,
    "fdb_verified_differs": 0,
    "fdb_unverified_differs": 0,
@@ -5061,7 +5061,7 @@
     "category": "fdb_no_data",
     "proposedValue": null,
     "spell": 1229504,
-    "learned": "t",
+    "learned": "",
     "fdbClassicFlag": 0,
     "note": "no ForeverDB learn level"
    },
@@ -5075,7 +5075,7 @@
     "category": "fdb_no_data",
     "proposedValue": null,
     "spell": 1229504,
-    "learned": "t",
+    "learned": "",
     "fdbClassicFlag": 0,
     "note": "ForeverDB yellow = green = grey (stub)"
    },
@@ -5089,259 +5089,7 @@
     "category": "fdb_no_data",
     "proposedValue": null,
     "spell": 1229504,
-    "learned": "t",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254001,
-    "name": "Gilded Slippers",
-    "field": "yellow",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257426,
-    "learned": "i254002",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254001,
-    "name": "Gilded Slippers",
-    "field": "green",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257426,
-    "learned": "i254002",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254001,
-    "name": "Gilded Slippers",
-    "field": "grey",
-    "ours": 150,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257426,
-    "learned": "i254002",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254003,
-    "name": "Frothing Slippers",
-    "field": "yellow",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257427,
-    "learned": "i254004",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254003,
-    "name": "Frothing Slippers",
-    "field": "green",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257427,
-    "learned": "i254004",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254003,
-    "name": "Frothing Slippers",
-    "field": "grey",
-    "ours": 150,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257427,
-    "learned": "i254004",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254005,
-    "name": "Fiery Slippers",
-    "field": "yellow",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257428,
-    "learned": "i254006",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254005,
-    "name": "Fiery Slippers",
-    "field": "green",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257428,
-    "learned": "i254006",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254005,
-    "name": "Fiery Slippers",
-    "field": "grey",
-    "ours": 150,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257428,
-    "learned": "i254006",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254007,
-    "name": "Black Slippers",
-    "field": "yellow",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257429,
-    "learned": "i254008",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254007,
-    "name": "Black Slippers",
-    "field": "green",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257429,
-    "learned": "i254008",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254007,
-    "name": "Black Slippers",
-    "field": "grey",
-    "ours": 150,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257429,
-    "learned": "i254008",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254009,
-    "name": "Golden Slippers",
-    "field": "yellow",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257430,
-    "learned": "i254010",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254009,
-    "name": "Golden Slippers",
-    "field": "green",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257430,
-    "learned": "i254010",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254009,
-    "name": "Golden Slippers",
-    "field": "grey",
-    "ours": 150,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257430,
-    "learned": "i254010",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254011,
-    "name": "Radiant Slippers",
-    "field": "yellow",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257431,
-    "learned": "i254012",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254011,
-    "name": "Radiant Slippers",
-    "field": "green",
-    "ours": 0,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257431,
-    "learned": "i254012",
-    "fdbClassicFlag": 0,
-    "note": "ForeverDB yellow = green = grey (stub)"
-   },
-   {
-    "prof": "tail",
-    "item": 254011,
-    "name": "Radiant Slippers",
-    "field": "grey",
-    "ours": 150,
-    "fdb": 145,
-    "category": "fdb_no_data",
-    "proposedValue": null,
-    "spell": 1257431,
-    "learned": "i254012",
+    "learned": "",
     "fdbClassicFlag": 0,
     "note": "ForeverDB yellow = green = grey (stub)"
    },
@@ -5383,7 +5131,7 @@
     "category": "fdb_no_data",
     "proposedValue": null,
     "spell": 1263425,
-    "learned": "t",
+    "learned": "",
     "fdbClassicFlag": 0,
     "note": "no ForeverDB learn level"
    },
@@ -5397,7 +5145,7 @@
     "category": "fdb_no_data",
     "proposedValue": null,
     "spell": 1263425,
-    "learned": "t",
+    "learned": "",
     "fdbClassicFlag": 0,
     "note": "ForeverDB yellow = green = grey (stub)"
    },
@@ -5411,7 +5159,7 @@
     "category": "fdb_no_data",
     "proposedValue": null,
     "spell": 1263425,
-    "learned": "t",
+    "learned": "",
     "fdbClassicFlag": 0,
     "note": "ForeverDB yellow = green = grey (stub)"
    }
@@ -7210,7 +6958,7 @@
    "item": 217285,
    "name": "Golden Scale Leggings",
    "skill": 170,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7228,7 +6976,7 @@
    "item": 217283,
    "name": "Golden Scale Shoulders",
    "skill": 175,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7237,7 +6985,7 @@
    "item": 217281,
    "name": "Moonsteel Broadsword",
    "skill": 180,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7246,7 +6994,7 @@
    "item": 217279,
    "name": "Golden Scale Coif",
    "skill": 190,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7255,7 +7003,7 @@
    "item": 217277,
    "name": "Golden Scale Cuirass",
    "skill": 195,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7264,7 +7012,7 @@
    "item": 217275,
    "name": "Golden Scale Boots",
    "skill": 200,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7552,7 +7300,7 @@
    "item": 227684,
    "name": "Sulfuron Hammer",
    "skill": 300,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7588,7 +7336,7 @@
    "item": 234086,
    "name": "Black Grasp of the Destroyer",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7615,7 +7363,7 @@
    "item": 234319,
    "name": "Heavy Obsidian Belt",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7624,7 +7372,7 @@
    "item": 236696,
    "name": "Icebane Bracers",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7633,7 +7381,7 @@
    "item": 236695,
    "name": "Icebane Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7642,7 +7390,7 @@
    "item": 236697,
    "name": "Icebane Gauntlets",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7660,7 +7408,7 @@
    "item": 234288,
    "name": "Ironvine Belt",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7678,7 +7426,7 @@
    "item": 234292,
    "name": "Ironvine Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7696,7 +7444,7 @@
    "item": 234290,
    "name": "Ironvine Gloves",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7705,7 +7453,7 @@
    "item": 234459,
    "name": "Jagged Obsidian Shield",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7714,7 +7462,7 @@
    "item": 234321,
    "name": "Light Obsidian Belt",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7759,7 +7507,7 @@
    "item": 234460,
    "name": "Obsidian Mail Tunic",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -7831,7 +7579,7 @@
    "item": 235040,
    "name": "Thick Obsidian Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -9532,7 +9280,7 @@
    "item": 0,
    "name": "Enchant Bracer - Agility",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -9973,7 +9721,7 @@
    "item": 217265,
    "name": "Guardian Belt",
    "skill": 170,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -9982,7 +9730,7 @@
    "item": 217267,
    "name": "Guardian Pants",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -9991,7 +9739,7 @@
    "item": 217263,
    "name": "Guardian Leather Bracers",
    "skill": 195,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10027,7 +9775,7 @@
    "item": 217261,
    "name": "Big Voodoo Robe",
    "skill": 215,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10036,7 +9784,7 @@
    "item": 217259,
    "name": "Big Voodoo Mask",
    "skill": 220,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10081,7 +9829,7 @@
    "item": 217268,
    "name": "Turtle Scale Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10477,7 +10225,7 @@
    "item": 234306,
    "name": "Bramblewood Belt",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10486,7 +10234,7 @@
    "item": 234308,
    "name": "Bramblewood Boots",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10495,7 +10243,7 @@
    "item": 234310,
    "name": "Bramblewood Helm",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10504,7 +10252,7 @@
    "item": 234324,
    "name": "Dreamscale Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10540,7 +10288,7 @@
    "item": 236698,
    "name": "Icy Scale Bracers",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10549,7 +10297,7 @@
    "item": 236699,
    "name": "Icy Scale Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10558,7 +10306,7 @@
    "item": 236700,
    "name": "Icy Scale Gauntlets",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10576,7 +10324,7 @@
    "item": 236701,
    "name": "Polar Bracers",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10585,7 +10333,7 @@
    "item": 236703,
    "name": "Polar Gloves",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10594,7 +10342,7 @@
    "item": 236702,
    "name": "Polar Tunic",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10630,7 +10378,7 @@
    "item": 234294,
    "name": "Sandstalker Bracers",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10639,7 +10387,7 @@
    "item": 234298,
    "name": "Sandstalker Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10648,7 +10396,7 @@
    "item": 234296,
    "name": "Sandstalker Gauntlets",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10666,7 +10414,7 @@
    "item": 234300,
    "name": "Spitfire Bracers",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10675,7 +10423,7 @@
    "item": 234304,
    "name": "Spitfire Breastplate",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10684,7 +10432,7 @@
    "item": 234302,
    "name": "Spitfire Gauntlets",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10747,7 +10495,7 @@
    "item": 217257,
    "name": "Enchanter's Cowl",
    "skill": 165,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10756,7 +10504,7 @@
    "item": 217253,
    "name": "Boots of the Enchanter",
    "skill": 175,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10783,7 +10531,7 @@
    "item": 217256,
    "name": "Earthen Vest",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10801,7 +10549,7 @@
    "item": 217250,
    "name": "Crimson Silk Shoulders",
    "skill": 190,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10810,7 +10558,7 @@
    "item": 217255,
    "name": "Crimson Silk Belt",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10819,7 +10567,7 @@
    "item": 217248,
    "name": "Earthen Silk Belt",
    "skill": 195,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10846,7 +10594,7 @@
    "item": 217252,
    "name": "Long Silken Cloak",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10855,7 +10603,7 @@
    "item": 217245,
    "name": "Crimson Silk Robe",
    "skill": 205,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10873,7 +10621,7 @@
    "item": 217247,
    "name": "Black Mageweave Leggings",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -10882,7 +10630,7 @@
    "item": 217246,
    "name": "Black Mageweave Vest",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11017,7 +10765,7 @@
    "item": 228994,
    "name": "Bottomless Bag",
    "skill": 300,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11107,7 +10855,7 @@
    "item": 236690,
    "name": "Glacial Cloak",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11116,7 +10864,7 @@
    "item": 236692,
    "name": "Glacial Gloves",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11125,7 +10873,7 @@
    "item": 236694,
    "name": "Glacial Vest",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11134,7 +10882,7 @@
    "item": 236693,
    "name": "Glacial Wrists",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11143,7 +10891,7 @@
    "item": 234315,
    "name": "Sylvan Crown",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11152,7 +10900,7 @@
    "item": 234312,
    "name": "Sylvan Shoulders",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {
@@ -11161,7 +10909,7 @@
    "item": 234317,
    "name": "Sylvan Vest",
    "skill": 0,
-   "speculative": false,
+   "speculative": true,
    "sameItemAsOurs": false
   },
   {

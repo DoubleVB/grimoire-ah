@@ -16,7 +16,7 @@ const SKIP = new Set(["Goblin Rocket Boots"]);
 const LV = ["skill", "orange", "yellow", "green", "grey"];
 const BUG = e => (e.field === "yield" && /^0-0$/.test(String(e.ours))) || (e.field === "reagents" && /(^|,)(2570|10284)x/.test(e.ours));
 const todo = all.filter(e => e.category === "fdb_verified_differs" && !e.lowPriority && !SKIP.has(e.name) && !INGAME.has(e.prof + ":" + e.item)
-  && (LV.includes(e.field) ? e.fdbClassicFlag === 0 : (e.fdbSaysChanged || BUG(e))));
+  && (LV.includes(e.field) ? e.fdbClassicFlag === 0 : (e.fdbSaysChanged || BUG(e) || e.field === "reagents"))) // reagents: 2026-12-08 crafting-cost hotfix, all 181 diffs confirmed by the Wowhead article;
 
 // ---- site consts: one JSON literal per line ----
 let html = fs.readFileSync(P("profitmancer.html"), "utf8");

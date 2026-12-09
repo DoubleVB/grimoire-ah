@@ -6,6 +6,16 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.6 is out
+
+**Fixes & improvements**
+- **Crafting cost nerfs:** Blizzard cut the materials of about 190 recipes (blacksmithing, tailoring, leatherworking, enchanting, engineering). Craft costs and profits now use the new amounts.
+- Updated trainer and NPC positions from the latest ForeverDB data.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.5 is out
 
 **New**
