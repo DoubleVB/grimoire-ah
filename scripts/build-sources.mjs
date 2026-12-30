@@ -351,7 +351,9 @@ function sourcesOf(r) {
   };
   // ForeverDB appends drop chances to some names ("Oggleflint 0.07%")
   const drops = (info.dr ? info.dr.split(", ") : facts.d ? [facts.d[0]] : []).map(n => n.replace(/\s+\d+(?:\.\d+)?%$/, ""));
-  const quests = info.q ? [info.q] : facts.q ? [facts.q[0]] : [];
+  // ForeverDB joins several quests with ", ", sometimes repeating a name or using "Quest <id>" for an unnamed one
+  const questName = s => { const p = [...new Set(String(s).split(", ").map(x => x.trim()).filter(Boolean))], named = p.filter(x => !/^Quest \d+$/.test(x)); return (named.length ? named : p).join(", "); };
+  const quests = (info.q ? [info.q] : facts.q ? [facts.q[0]] : []).map(questName);
   const world = drops.filter(n => /^world drop\b/i.test(n));
   addNamed("drop", "n", drops.filter(n => !world.includes(n)));
   if (world.length && !out.some(e => e.t === "drop" && Object.keys(e).length === 1)) out.push({ t: "drop" }); // bare entry = world drop

@@ -119,7 +119,12 @@ local function price(id)
 	return v or nil
 end
 -- ——— Live view: what the auction house itself showed when you searched an item (newer than any file) ———
-local function marketKey() return (GetNormalizedRealmName and GetNormalizedRealmName() or GetRealmName() or "?") .. "-" .. (UnitFactionGroup("player") or "?") end
+-- WoW Forever has no realm names: the market is the server type (PvP, Normal, RP...) and the faction
+local function marketKey()
+	local rs = ProfitmancerRuleset and ProfitmancerRuleset()
+	local realm = GetNormalizedRealmName and GetNormalizedRealmName() or GetRealmName()
+	return ((realm and realm ~= "") and realm or "?") .. (rs and ("/" .. rs) or "") .. "-" .. (UnitFactionGroup("player") or "?")
+end
 local function recordLive(id, rows)
 	if not id or #rows == 0 then return end
 	table.sort(rows, function(a, b) return a[1] < b[1] end)

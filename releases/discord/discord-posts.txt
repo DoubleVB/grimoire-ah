@@ -6,6 +6,18 @@ Add each new version at the top, below this header.
 
 ==================================================
 
+# Profitmancer 1.4.7 is out
+
+**Fixes & improvements**
+- **Alchemy hotfix (Dec 11):** the 4 raid flasks now take 20 main herbs and 6 of the second reagent, and 22 elixirs and potions use fewer herbs or a Crystal Vial instead of an Imbued Vial. Craft costs and profits use the new recipes.
+- **Live prices per server type:** prices seen at the auction house are no longer shared between characters on different server types (PvP, Normal, RP...).
+- **Recipe sources:** new vendors and quests from the raid update (Mount Hyjal, Silithus), and refreshed NPC positions from the latest ForeverDB data.
+- Skill-up colours fixed on Tin Bar and Coarse Grinding Stone.
+
+Update via CurseForge · Website: https://doublevb.github.io/grimoire-ah/
+
+==================================================
+
 # Profitmancer 1.4.6 is out
 
 **Fixes & improvements**

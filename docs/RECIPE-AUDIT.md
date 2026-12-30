@@ -2,6 +2,13 @@
 
 Our data is the Wowhead Forever snapshot (Nov 9 2026) in `profitmancer.html` (DATA, COOK, PROFX).
 The addon's `Static.lua`/`Levels.lua` mirror it with no differences. We compare it with ForeverDB `data/foreverdb/Recipes.lua` (Nov 30 2026).
+## Status (2026-12-30): ForeverDB data of Dec 30 applied
+- 30 changes on 28 recipes: the 26 alchemy reagent cuts of the Dec 11 hotfix (4 flasks 30/10 -> 20/6, 22 elixirs and potions,
+  Imbued Vial -> Crystal Vial on 5), checked against Blizzard's hotfix notes, plus Tin Bar and Coarse Grinding Stone colours
+  that ForeverDB now verifies (flag 0).
+- ForeverDB now verifies most trainer learn levels: unverified differences fell from 169 to 15 and suspect_classic from 88 to 23,
+  and the newly verified values agree with ours.
+
 ## Status (2026-12-03): applied
 - `scripts/apply-recipe-audit.mjs` applied 223 changes on 154 recipes (site + Static.lua + Levels.lua):
   129 learn levels, 84 yellow/green/grey, 9 reagent lists, 1 yield. Only levels with ForeverDB flag 0.
